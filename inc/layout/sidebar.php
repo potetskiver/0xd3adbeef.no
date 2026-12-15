@@ -1,64 +1,34 @@
 <?php
 defined('AERO') || exit;
 
-$months = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli',
-    'august', 'september', 'oktober', 'november', 'desember'];
-$archive = array_slice(archive_months(), 0, 8, true);
-$tags = array_slice(all_tags(), 0, 15, true);
+$author    = cfg('author');
+$coffeeImg = url('images/buymeacoffee.png');
 ?>
     <div id="sidebar">
 
       <div class="box">
         <h3 class="box-head">Om meg</h3>
         <div class="box-body">
-          <p>Hei! Jeg er <b><?= e(cfg('author')) ?></b>, og står bak
+          <p>Hei! Jeg er <b><?= e($author) ?></b>, og står bak blant annet
           <a href="https://www.curseforge.com/minecraft/mc-mods/sprinting-key" target="_blank" rel="noopener">Sprinting Key</a>,
-          <a href="https://bsod.no" target="_blank" rel="noopener">BSOD.no</a> og en
-          <a href="http://cydia.0xd3adbeef.no">Cydia-repo</a>.</p>
+          <a href="https://bsod.no" target="_blank" rel="noopener">BSOD.no</a>
           <p>Her skriver jeg om det jeg roter med.</p>
         </div>
       </div>
 
       <div class="window">
         <div class="window-bar">
-          <span>matrix.exe</span>
-          <span class="window-btns" aria-hidden="true"><i></i><i></i><i class="x"></i></span>
+          <span class="window-title">matrix.exe</span>
+          <span class="window-btns" aria-hidden="true"><i class="min"></i><i class="max"></i><i class="x"></i></span>
         </div>
         <canvas id="matrix" width="168" height="110" aria-hidden="true"></canvas>
       </div>
-
-<?php if ($archive): ?>
-      <div class="box box-green">
-        <h3 class="box-head">Bloggarkiv</h3>
-        <div class="box-body">
-          <ul class="arrows">
-<?php foreach ($archive as $ym => $count):
-    [$y, $m] = explode('-', $ym); ?>
-            <li><a href="<?= e(url('blog/?m=' . $ym)) ?>"><?= e(ucfirst($months[(int) $m - 1]) . ' ' . $y) ?></a> <span class="muted">(<?= $count ?>)</span></li>
-<?php endforeach; ?>
-          </ul>
-        </div>
-      </div>
-<?php endif; ?>
-
-<?php if ($tags): ?>
-      <div class="box">
-        <h3 class="box-head">Tagger</h3>
-        <div class="box-body tagcloud">
-<?php $max = max($tags);
-foreach ($tags as $tag => $count):
-    $size = 0.8 + 0.7 * ($count / $max); ?>
-          <a href="<?= e(url('blog/?tag=' . rawurlencode($tag))) ?>" style="font-size:<?= number_format($size, 2, '.', '') ?>em"><?= e($tag) ?></a>
-<?php endforeach; ?>
-        </div>
-      </div>
-<?php endif; ?>
 
       <div class="box box-orange">
         <h3 class="box-head">Støtt siden!</h3>
         <div class="box-body center">
           <a href="https://buymeacoffee.com/0xd3adbeef" target="_blank" rel="noopener" class="coffee">
-            <img src="<?= e(url('images/buymeacoffee.png')) ?>" alt="">
+            <img src="<?= e($coffeeImg) ?>" alt="">
             <span>Buy me a coffee!</span>
           </a>
         </div>
@@ -67,17 +37,18 @@ foreach ($tags as $tag => $count):
       <div class="box">
         <h3 class="box-head">Psst...</h3>
         <div class="box-body small">
-          Denne siden har hemmeligheter. Prøv å <i>skrive</i> noe på tastaturet.
-          Eller kanskje en viss kode fra 1986... ↑↑↓↓
+          Denne siden har hemmeligheter. Prøv å <i>skrive</i> noe på tastaturet
         </div>
       </div>
 
       <div class="box">
         <h3 class="box-head">Sjekk ut!</h3>
         <div class="box-body small">
-          <a href="https://sakerhetssm.se" target="_blank" rel="noopener" class="coffee">
-            <span>SäkerhetsSM!</span>
-          </a>
+          <ul class="arrows">
+            <li><a href="https://sakerhetssm.se" target="_blank" rel="noopener">SäkerhetsSM</a></li>
+            <li><a href="https://minfangst.no" target="_blank" rel="noopener">MinFangst</a></li>
+            <li><a href="https://minfangst.se" target="_blank" rel="noopener">MinFångst</a></li>
+          </ul>
         </div>
       </div>
 

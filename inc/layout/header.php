@@ -15,14 +15,62 @@ $isJul  = $jul === 'auto'
     ? ((int) date('n') === 12 || ((int) date('n') === 1 && (int) date('j') <= 6))
     : (bool) $jul;
 
+// Tekst og lenker som brukes i HTML-en under.
+$siteName    = cfg('site_name');
+$tagline     = cfg('tagline');
+$email       = cfg('email');
+$pageTitle   = $title !== '' ? $siteName . ' :: ' . $title : $siteName;
+$metaDesc    = $description ?? '0xd3adbeef - ' . $tagline;
+$homeUrl     = url('/');
+$blogUrl     = url('blog/');
+$writeupsUrl = url('writeups/');
+$faviconUrl  = url('favicon.ico');
+$aeroJsUrl   = url('assets/js/aero.js');
+$julJsUrl    = url('assets/js/christmas.js');
+$bodyClass   = $isJul ? 'jul' : '';
+$lightCount  = 40; // julelys langs bunnen av headeren
+$tickerLabel = $isJul ? 'GOD JUL!' : 'NYTT!';
+$glassText   = $isJul ? 'Nå med 100% mer blank glass og julepynt' : 'Nå med 100% mer blank glass';
+
+if ($latest) {
+    $latestUrl  = $latest->url();
+    $latestDate = no_date($latest->date);
+}
+
+// Stilark, i denne rekkefølgen. Øk $cssVersion når CSS-en endres.
+$cssVersion = 13;
+$css = ['base', 'header', 'home', 'blog', 'sidebar', '404'];
+if ($isJul) {
+    $css[] = 'christmas';
+}
+$cssUrls = [];
+foreach ($css as $f) {
+    $cssUrls[] = url('assets/css/' . $f . '.css') . '?v=' . $cssVersion;
+}
+
+// Fanene: nøkkel => [tekst, lenke, tegn, ikon]. Nøkkelen matches mot $active.
 $tabs = [
     'home' => ['Hjem',          url('/'),                                                    '⌂', null],
     'blog' => ['Blogg',         url('blog/'),                                                '✎', null],
+    'writeups' => ['Writeups',  url('writeups/'),                                            '⚑', null],
+    'mf'   => ['MinFangst',     'https://minfangst.no',                                      null, 'images/minfangst.png'],
     'sk'   => ['Sprinting Key', 'https://www.curseforge.com/minecraft/mc-mods/sprinting-key', null, 'images/SprintingKey.png'],
     'bsod' => ['BSOD',          'https://bsod.no',                                           null, 'images/bsod.png'],
     'cyd'  => ['Cydia',         'http://cydia.0xd3adbeef.no',                                null, 'images/cydia.png'],
     'gh'   => ['GitHub',        'https://github.com/potetskiver',                            null, 'images/github.png'],
 ];
+$tabItems = [];
+foreach ($tabs as $key => [$label, $href, $glyph, $icon]) {
+    $tabItems[] = [
+        'label'   => $label,
+        'href'    => $href,
+        'glyph'   => $glyph,
+        'icon'    => $icon ? url($icon) : null,
+        'class'   => $key === $active ? 'active' : '',
+        // Eksterne lenker åpnes i ny fane, unntatt Cydia.
+        'newTab'  => str_starts_with($href, 'http') && $key !== 'cyd',
+    ];
+}
 ?>
 <!DOCTYPE html>
 <html lang="no" class="no-js">
@@ -31,27 +79,27 @@ $tabs = [
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="0xd3adbeef">
   <meta name="keywords" content="0xd3adbeef, blogg, cydia, minecraft">
-  <meta name="description" content="<?= e($description ?? '0xd3adbeef - ' . cfg('tagline')) ?>">
-  <title><?= e(cfg('site_name')) ?><?= $title !== '' ? ' :: ' . e($title) : '' ?></title>
-  <link rel="icon" href="<?= e(url('favicon.ico')) ?>">
-  <link rel="stylesheet" href="<?= e(url('assets/css/aero.css')) ?>?v=1">
+  <meta name="description" content="<?= e($metaDesc) ?>">
+  <title><?= e($pageTitle) ?></title>
+  <link rel="icon" href="<?= e($faviconUrl) ?>">
+<?php foreach ($cssUrls as $cssUrl): ?>
+  <link rel="stylesheet" href="<?= e($cssUrl) ?>">
+<?php endforeach; ?>
   <script>document.documentElement.className = 'js';</script>
-  <script src="<?= e(url('assets/js/aero.js')) ?>" defer></script>
+  <script src="<?= e($aeroJsUrl) ?>" defer></script>
 <?php if ($isJul): ?>
   <!-- JULETEMA (styres av 'christmas' i inc/config.php) -->
-  <script src="<?= e(url('assets/js/christmas.js')) ?>" defer></script>
+  <script src="<?= e($julJsUrl) ?>" defer></script>
 <?php endif; ?>
 </head>
-<body data-base="<?= e(url('/')) ?>"<?= $isJul ? ' class="jul"' : '' ?>>
+<body data-base="<?= e($homeUrl) ?>" class="<?= e($bodyClass) ?>">
 
 <div id="wrap">
 
   <div id="header">
-    <div class="swoosh" aria-hidden="true"></div>
-    <a href="<?= e(url('/')) ?>" class="logo">
-      <span class="orb" aria-hidden="true"></span>
-      <span class="logo-text"><?= e(cfg('site_name')) ?></span>
-      <span class="logo-sub"><?= e(cfg('tagline')) ?></span>
+    <a href="<?= e($homeUrl) ?>" class="logo">
+      <span class="logo-text"><?= e($siteName) ?></span>
+      <span class="logo-sub"><?= e($tagline) ?></span>
     </a>
 <?php if ($isJul): ?>
     <span class="beta" aria-hidden="true">God<br>jul!</span>
@@ -60,42 +108,57 @@ $tabs = [
 <?php endif; ?>
 
     <div class="header-right">
-      <form class="search" action="<?= e(url('blog/')) ?>" method="get" role="search">
+      <form class="search" action="<?= e($blogUrl) ?>" method="get" role="search">
         <input type="search" name="q" value="<?= e($q) ?>" placeholder="Søk i bloggen..." aria-label="Søk i bloggen">
         <button type="submit" class="btn btn-aqua">Søk</button>
       </form>
       <div class="topnav">
-        <a href="<?= e(url('/')) ?>">HJEM</a> |
-        <a href="<?= e(url('blog/')) ?>">BLOGG</a> |
-        <a href="<?= e(url('/')) ?>#prosjekter">PROSJEKTER</a> |
-        <a href="mailto:<?= e(cfg('email')) ?>">KONTAKT</a>
+        <a href="<?= e($homeUrl) ?>">HJEM</a> |
+        <a href="<?= e($blogUrl) ?>">BLOGG</a> |
+        <a href="<?= e($writeupsUrl) ?>">WRITEUPS</a> |
+        <a href="<?= e($homeUrl) ?>#prosjekter">PROSJEKTER</a> |
+        <a href="mailto:<?= e($email) ?>">KONTAKT</a>
       </div>
     </div>
 <?php if ($isJul): ?>
-    <div class="lights" aria-hidden="true"><?= str_repeat('<i></i>', 26) ?></div>
+    <div class="lights" style="--n: <?= e((string) $lightCount) ?>" aria-hidden="true">
+<?php for ($i = 0; $i < $lightCount; $i++): ?>
+      <i></i>
+<?php endfor; ?>
+    </div>
 <?php endif; ?>
   </div>
 
   <ul id="tabs">
-<?php foreach ($tabs as $key => [$label, $href, $glyph, $icon]):
-    $ext = str_starts_with($href, 'http');
-    $target = $ext && $key !== 'cyd' ? ' target="_blank" rel="noopener"' : ''; ?>
-    <li<?= $key === $active ? ' class="active"' : '' ?>><a href="<?= e($href) ?>"<?= $target ?>><?php if ($icon): ?><img src="<?= e(url($icon)) ?>" alt=""><?php else: ?><span class="glyph"><?= $glyph ?></span><?php endif; ?><?= e($label) ?></a></li>
+<?php foreach ($tabItems as $tab): ?>
+    <li class="<?= e($tab['class']) ?>">
+<?php if ($tab['newTab']): ?>
+      <a href="<?= e($tab['href']) ?>" target="_blank" rel="noopener">
+<?php else: ?>
+      <a href="<?= e($tab['href']) ?>">
+<?php endif; ?>
+<?php if ($tab['icon']): ?>
+        <img src="<?= e($tab['icon']) ?>" alt="">
+<?php else: ?>
+        <span class="glyph"><?= e($tab['glyph']) ?></span>
+<?php endif; ?>
+        <?= e($tab['label']) ?>
+      </a>
+    </li>
 <?php endforeach; ?>
   </ul>
 
   <div id="ticker">
-    <span class="ticker-label"><?= $isJul ? 'GOD JUL!' : 'NYTT!' ?></span>
+    <span class="ticker-label"><?= e($tickerLabel) ?></span>
     <div class="ticker-track">
       <div class="ticker-text">
 <?php if ($latest): ?>
-        ★ Siste blogginnlegg: <a href="<?= e($latest->url()) ?>"><?= e($latest->title) ?></a> (<?= e(no_date($latest->date)) ?>)
+        ★ Siste blogginnlegg: <a href="<?= e($latestUrl) ?>"><?= e($latest->title) ?></a> (<?= e($latestDate) ?>)
 <?php endif; ?>
-        ★ Velkommen til <?= e(cfg('site_name')) ?> v2.0!
-        ★ Nå med 100% mer blank glass<?= $isJul ? ' og julepynt' : '' ?>
-        ★ Optimalisert for 1024×768
+        ★ Velkommen til <?= e($siteName) ?> v2.0!
+        ★ <?= e($glassText) ?>
 <?php if ($isJul): ?>
-        ★ God jul &amp; godt nyttår! 🎄
+        ★ God jul &amp; godt nyttår!
 <?php endif; ?>
       </div>
     </div>

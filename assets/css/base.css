@@ -1,0 +1,232 @@
+/* ==========================================================================
+   0xd3adbeef v2.0 :: "Aero"-tema. Grunnstil: variabler, ramme,
+   knapper, kolonner, paneler og footer. Lastes på alle sider.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Minecraft";
+  src: url("../../fonts/Minecraft.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --text: #1d2b36;
+  --muted: #5d7385;
+  --link: #0a5d8a;
+  --link-hover: #f3960b;
+
+  --aqua-1: #a6e3ff;
+  --aqua-2: #3fa9e8;
+  --aqua-3: #1683cc;
+  --aqua-4: #5cc8f7;
+  --aqua-edge: #0f6aa6;
+
+  --green-1: #c4f59a;
+  --green-2: #6cc634;
+  --green-3: #3f9c17;
+  --green-4: #7fd84a;
+  --green-edge: #2f7a10;
+
+  --orange-1: #ffe0a3;
+  --orange-2: #ffaa2b;
+  --orange-3: #f08a00;
+  --orange-edge: #b86200;
+
+  --panel: rgba(255, 255, 255, 0.86);
+  --panel-edge: #b5daf1;
+  --radius: 8px;
+
+  --ui-font: "Segoe UI", "Lucida Grande", Tahoma, Verdana, Arial, sans-serif;
+  --head-font: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { min-height: 100%; }
+
+/* Flex-kolonne, så #wrap (margin: auto) havner midt på skjermen når siden er kort */
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 40px 0 40px;
+  min-height: 100vh;
+  color: var(--text);
+  font: 13px/1.55 var(--ui-font);
+  background: #1a3552;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+
+img { max-width: 100%; }
+
+.muted { color: var(--muted); }
+.small { font-size: 11px; }
+.center { text-align: center; }
+.right { text-align: right; }
+
+/* ---------- Hovedramme ---------- */
+
+#wrap {
+  position: relative;
+  z-index: 1;
+  width: 1000px;
+  max-width: calc(100% - 16px);
+  margin: auto;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .35);
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow:
+    0 0 0 1px rgba(20, 90, 140, .25),
+    0 10px 40px rgba(0, 50, 100, .35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ---------- Knapper ---------- */
+
+.btn {
+  position: relative;
+  display: inline-block;
+  padding: 4px 14px;
+  font: bold 12px/1.4 var(--ui-font);
+  color: #fff;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.35);
+  border-radius: 12px;
+  border: 1px solid var(--aqua-edge);
+  background: linear-gradient(to bottom, var(--aqua-1) 0%, var(--aqua-2) 49%, var(--aqua-3) 50%, var(--aqua-4) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 1px 3px rgba(0, 40, 80, .35);
+  cursor: pointer;
+  transition: filter .15s, box-shadow .15s;
+}
+.btn:hover {
+  color: #fff;
+  text-decoration: none;
+  filter: brightness(1.1) saturate(1.1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 0 8px rgba(120, 210, 255, .9);
+}
+.btn:active { filter: brightness(.92); }
+
+.btn-green {
+  border-color: var(--green-edge);
+  background: linear-gradient(to bottom, var(--green-1) 0%, var(--green-2) 49%, var(--green-3) 50%, var(--green-4) 100%);
+}
+.btn-green:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 0 8px rgba(160, 255, 100, .9); }
+
+.btn-silver {
+  color: #23384a;
+  text-shadow: 0 1px 0 #fff;
+  border-color: #8a9cab;
+  background: linear-gradient(to bottom, #fdfdfd 0%, #eef2f5 49%, #d7e0e7 50%, #eef3f7 100%);
+}
+.btn-silver:hover { color: #23384a; }
+
+/* ---------- Kolonner ---------- */
+
+#cols {
+  display: grid;
+  grid-template-columns: 190px 1fr 190px;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #8fa9bd;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(to bottom, rgba(236, 247, 255, .92), rgba(255, 255, 255, .9) 200px);
+}
+#sidebar { grid-column: 1; grid-row: 1; min-width: 0; }
+#main    { grid-column: 2; grid-row: 1; min-width: 0; }
+#sidebar-right { grid-column: 3; grid-row: 1; min-width: 0; }
+
+/* ---------- Paneler ---------- */
+
+.panel {
+  position: relative;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 1px 4px rgba(30, 100, 160, .12), inset 0 1px 0 #fff;
+}
+
+.panel-head {
+  margin: -12px -14px 12px;
+  padding: 6px 14px;
+  font: bold 15px/1.3 var(--head-font);
+  color: #fff;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.35);
+  border-radius: var(--radius) var(--radius) 0 0;
+  border-bottom: 1px solid var(--aqua-edge);
+  background: linear-gradient(to bottom, var(--aqua-1) 0%, var(--aqua-2) 49%, var(--aqua-3) 50%, var(--aqua-4) 100%);
+}
+.panel-head-green {
+  border-bottom-color: var(--green-edge);
+  background: linear-gradient(to bottom, var(--green-1) 0%, var(--green-2) 49%, var(--green-3) 50%, var(--green-4) 100%);
+}
+
+.sub-head {
+  margin: 0 0 8px;
+  font: bold 13px var(--head-font);
+  color: #23608c;
+}
+
+/* Den stiplede streken, ærlig stjålet fra 2007 */
+.rule {
+  height: 1px;
+  margin: 12px 0;
+  background-image: linear-gradient(to right, #9cc7e2 50%, transparent 50%);
+  background-size: 6px 1px;
+}
+
+/* ---------- Footer ---------- */
+
+#footer {
+  margin-top: 6px;
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.8);
+  background: rgba(255,255,255,.75);
+}
+#footer .topnav { font-size: 11px; font-weight: bold; color: #7a96ab; }
+#footer .rule { margin: 8px 0; }
+#footer p { margin: 2px 0; }
+
+.footer-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+.counter { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+.counter-digits {
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  border: 1px solid #444;
+  background: #111;
+  box-shadow: inset 0 1px 3px #000;
+}
+.counter-digits i {
+  display: block;
+  width: 12px;
+  font: normal 14px/18px "Minecraft", monospace;
+  text-align: center;
+  color: #6f6;
+  text-shadow: 0 0 4px #3f3;
+  background: linear-gradient(#222 50%, #0a0a0a 50%);
+}
+
+/* ---------- Mobil ---------- */
+
+@media (max-width: 760px) {
+  body { padding: 40px 0 16px; }
+  #cols { grid-template-columns: 1fr; }
+  #main, #sidebar, #sidebar-right { grid-column: 1; grid-row: auto; }
+  .footer-flex { flex-direction: column; text-align: center; }
+}

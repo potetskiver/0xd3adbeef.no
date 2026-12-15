@@ -10,6 +10,7 @@ date_default_timezone_set($CONFIG['timezone']);
 
 require ROOT . '/inc/markdown.php';
 require ROOT . '/inc/posts.php';
+require ROOT . '/inc/post_pages.php';
 require ROOT . '/inc/counter.php';
 
 header('X-Content-Type-Options: nosniff');

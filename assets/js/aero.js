@@ -109,11 +109,11 @@ const BASE = document.body.dataset.base || '/';
   const cols = Math.ceil(canvas.width / fontSize);
   const drops = Array.from({ length: cols }, () => Math.random() * -canvas.height);
 
-  ctx.fillStyle = '#0b1a24';
+  ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   function draw() {
-    ctx.fillStyle = 'rgba(11, 26, 36, 0.12)';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#39FF14';
     ctx.font = fontSize + 'px monospace';

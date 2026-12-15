@@ -12,7 +12,7 @@ php -S 127.0.0.1:8000
 
 ## Blogg
 
-Innlegg er markdown-filer i `posts/`, med navn `ÅÅÅÅ-MM-DD-slug.md`:
+Innlegg er markdown-filer i `posts/blog-posts/` (writeups i `posts/writeups/`), med navn `ÅÅÅÅ-MM-DD-slug.md`:
 
 ```markdown
 ---

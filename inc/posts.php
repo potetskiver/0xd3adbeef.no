@@ -2,7 +2,7 @@
 defined('AERO') || exit;
 
 /**
- * Innlegg er markdown-filer i /posts med navn ÅÅÅÅ-MM-DD-slug.md og
+ * Innlegg er markdown-filer med navn ÅÅÅÅ-MM-DD-slug.md og
  * en enkel header:
  *
  *   ---
@@ -13,7 +13,23 @@ defined('AERO') || exit;
  *   draft: true                 (valgfri, skjuler innlegget)
  *   ---
  *   Selve teksten i markdown...
+ *
+ * Det finnes to seksjoner med samme format, men helt adskilt:
+ *   blog      posts/blog-posts/*.md vises på /blog/
+ *   writeups  posts/writeups/*.md   vises på /writeups/
  */
+
+/**
+ * Seksjonene. Nøkkelen er også URL-mappa (blog/, writeups/).
+ * @return array<string, array{dir: string, name: string, heading: string, active: string}>
+ */
+function sections(): array
+{
+    return [
+        'blog'     => ['dir' => 'posts/blog-posts', 'name' => 'Blogg',    'heading' => 'Weblogg',  'active' => 'blog'],
+        'writeups' => ['dir' => 'posts/writeups',   'name' => 'Writeups', 'heading' => 'Writeups', 'active' => 'writeups'],
+    ];
+}
 final class Post
 {
     public function __construct(
@@ -23,6 +39,7 @@ final class Post
         public readonly array $tags,
         public readonly string $mood,
         public readonly string $body,
+        public readonly string $section = 'blog',
     ) {}
 
     public function html(): string
@@ -58,7 +75,7 @@ final class Post
 
     public function url(): string
     {
-        return url('blog/post.php?p=' . rawurlencode($this->slug));
+        return url($this->section . '/post.php?p=' . rawurlencode($this->slug));
     }
 
     public function plainText(): string
@@ -68,16 +85,17 @@ final class Post
 }
 
 /** @return Post[] nyeste først */
-function all_posts(): array
+function all_posts(string $section = 'blog'): array
 {
-    static $cache = null;
-    if ($cache !== null) {
-        return $cache;
+    static $cache = [];
+    if (isset($cache[$section])) {
+        return $cache[$section];
     }
 
+    $dir = sections()[$section]['dir'];
     $posts = [];
-    foreach (glob(ROOT . '/posts/*.md') ?: [] as $file) {
-        $post = load_post($file);
+    foreach (glob(ROOT . '/' . $dir . '/*.md') ?: [] as $file) {
+        $post = load_post($file, $section);
         if ($post !== null) {
             $posts[] = $post;
         }
@@ -86,10 +104,10 @@ function all_posts(): array
 
     // Innlegg datert fram i tid vises ikke før tiden er inne.
     $now = new DateTimeImmutable();
-    return $cache = array_values(array_filter($posts, fn(Post $p) => $p->date <= $now));
+    return $cache[$section] = array_values(array_filter($posts, fn(Post $p) => $p->date <= $now));
 }
 
-function load_post(string $file): ?Post
+function load_post(string $file, string $section = 'blog'): ?Post
 {
     if (!preg_match('/^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)\.md$/u', basename($file), $m)) {
         return null;
@@ -130,12 +148,13 @@ function load_post(string $file): ?Post
         tags: $tags,
         mood: $meta['mood'] ?? '',
         body: trim($body),
+        section: $section,
     );
 }
 
-function find_post(string $slug): ?Post
+function find_post(string $slug, string $section = 'blog'): ?Post
 {
-    foreach (all_posts() as $p) {
+    foreach (all_posts($section) as $p) {
         if ($p->slug === $slug) {
             return $p;
         }
@@ -144,10 +163,10 @@ function find_post(string $slug): ?Post
 }
 
 /** @return array<string,int> tag => antall, sortert etter antall */
-function all_tags(): array
+function all_tags(string $section = 'blog'): array
 {
     $tags = [];
-    foreach (all_posts() as $p) {
+    foreach (all_posts($section) as $p) {
         foreach ($p->tags as $t) {
             $tags[$t] = ($tags[$t] ?? 0) + 1;
         }
@@ -157,10 +176,10 @@ function all_tags(): array
 }
 
 /** @return array<string,int> 'ÅÅÅÅ-MM' => antall */
-function archive_months(): array
+function archive_months(string $section = 'blog'): array
 {
     $months = [];
-    foreach (all_posts() as $p) {
+    foreach (all_posts($section) as $p) {
         $k = $p->date->format('Y-m');
         $months[$k] = ($months[$k] ?? 0) + 1;
     }

@@ -16,7 +16,7 @@ blogg i PHP og et juletema som kan slås av og på.
 
 - PHP 8.6 på serveren (nginx + PHP-FPM). Koden holdes kompatibel med **PHP 8.1+**:
   ingen property hooks, ingen andre 8.4+-ting.
-- Ingen Composer, npm eller byggesteg. Ren PHP, én CSS-fil og vanilla JS.
+- Ingen Composer, npm eller byggesteg. Ren PHP, vanlige CSS-filer og vanilla JS.
 - Ingen database. Innlegg er markdown-filer, og besøkstelleren er en tekstfil.
 - All tekst på siden er på **norsk (bokmål)**.
 
@@ -35,20 +35,25 @@ ikke finnes. En URL som skulle gitt 404 kan derfor gi 200 lokalt. nginx gjør ik
 ```
 index.php                 forside (render 'home')
 404.php                   404-side, til nginx error_page
-blog/index.php            bloggliste: søk ?q=, tag ?tag=, måned ?m=ÅÅÅÅ-MM, ?page=
-blog/post.php             enkeltinnlegg ?p=<slug>
+blog/index.php            bloggliste: post_list_page('blog')
+blog/post.php             enkeltinnlegg: post_page('blog')
+writeups/index.php        writeups-liste: post_list_page('writeups')
+writeups/post.php         enkelt-writeup: post_page('writeups')
 inc/bootstrap.php         lastes først overalt: config, hjelpefunksjoner, render(), not_found()
 inc/config.php            site_name, tagline, author, email, base_path, christmas, posts_per_page, timezone
 inc/markdown.php          egen liten markdown-renderer (md_to_html, md_inline)
-inc/posts.php             Post-klassen, all_posts(), find_post(), all_tags(), archive_months()
+inc/posts.php             sections(), Post-klassen, all_posts($section), find_post(), all_tags(), archive_months()
+inc/post_pages.php        post_list_page() (søk ?q=, tag ?tag=, måned ?m=ÅÅÅÅ-MM, ?page=) og post_page() (?p=<slug>)
 inc/counter.php           besøksteller (data/counter.txt)
-inc/layout/page.php       setter sammen siden: header -> #cols(#main + sidebar) -> footer
+inc/layout/page.php       setter sammen siden: header -> #cols(sidebar | #main | sidebar-right) -> footer
 inc/layout/header.php     <head>, header, faner (#tabs), nyhetsticker. Setter $isJul
-inc/layout/sidebar.php    sidebar-boksene (Om meg, matrix.exe, arkiv, tagger, støtt, psst, sjekk ut)
+inc/layout/sidebar.php    venstre sidebar (Om meg, matrix.exe, støtt, psst, sjekk ut)
+inc/layout/sidebar-right.php  høyre sidebar (Mine prosjekter, bloggarkiv, tagger)
 inc/layout/footer.php     footer + besøksteller, lukker #wrap/body/html
 inc/views/*.php           innholdet til hver side (home, blog, post, 404)
-posts/*.md                blogginnlegg
-assets/css/aero.css       ALL styling, med juletemaet nederst
+posts/blog-posts/*.md     blogginnlegg
+posts/writeups/*.md       writeups, samme format som blogginnleggene
+assets/css/*.css          styling, delt per område (se Styling)
 assets/js/aero.js         skrivemaskin, tastesnarveier, Konami-kode, matrix.exe
 assets/js/christmas.js    snøfall, lastes bare når $isJul
 data/                     skrivbar for PHP, holdes utenfor git (bare .gitignore/.htaccess)
@@ -63,25 +68,37 @@ i repoet. Eieren har den på serveren.
 
 ## Hvordan en side bygges
 
-1. Inngangsfila (`index.php`, `blog/*.php`) gjør `require .../inc/bootstrap.php`.
-2. Den henter data og kaller `render('<view>', [...vars])`.
+1. Inngangsfila (`index.php`, `blog/*.php`, `writeups/*.php`) gjør `require .../inc/bootstrap.php`.
+2. Den henter data og kaller `render('<view>', [...vars])`. Blogg og writeups går via
+   `post_list_page()`/`post_page()` i `inc/post_pages.php`, som kaller `render()`.
 3. `render()` gjør `extract()` på variablene og laster `inc/layout/page.php`, som
-   laster header, `inc/views/<view>.php`, sidebar og footer, **alle i samme scope**.
-   Variabler fra `render()` og fra header.php (`$isJul`, `$active`, `$title`, `$latest`)
-   er derfor tilgjengelige i view, sidebar og footer.
+   laster header, `inc/views/<view>.php`, sidebar, sidebar-right og footer, **alle i samme
+   scope**. Variabler fra `render()` og fra header.php (`$isJul`, `$active`, `$title`, `$latest`)
+   er derfor tilgjengelige i view, sidebarene og footer.
 4. Vanlige variabler til `render()`: `title` (fanetittel, tom = bare site_name),
-   `active` (hvilken fane som lyser: `home`, `blog` eller tom), `description` (meta).
+   `active` (hvilken fane som lyser: `home`, `blog`, `writeups` eller tom), `description` (meta).
 
 **Ny side:** lag `foo.php` i rot (eller en undermappe) som krever bootstrap og
 kaller `render('foo', [...])`, og lag `inc/views/foo.php` som starter med
 `defined('AERO') || exit;`. Fanen legges til i `$tabs` i header.php, eventuelt
-også i `.topnav` i header og footer.
+også i `.topnav` i header og footer. Trenger siden egen CSS, lag `assets/css/foo.css`
+og legg den til i `$css` i header.php.
 
 **404:** kall `not_found('melding')`. Den setter status 404, rendrer og avslutter.
 
-## Blogg
+## Blogg og writeups
 
-Filnavn: `posts/ÅÅÅÅ-MM-DD-slug.md`, der slug matcher `[a-z0-9-]+`. Filer med
+To seksjoner med samme format og samme kode, men helt adskilt (egne lister,
+innleggssider, tagger og Forrige/Neste). De er definert i `sections()` i
+`inc/posts.php`, og nøkkelen er også URL-mappa:
+
+- `blog`: `posts/blog-posts/*.md`, vises på `/blog/` og under writeups på forsiden
+- `writeups`: `posts/writeups/*.md`, vises på `/writeups/` og øverst i midten av forsiden
+
+Views `blog` og `post` brukes av begge og får `$section` og `$sectionName`.
+Bloggarkivet og taggskyen i høyre sidebar gjelder bare bloggen.
+
+Filnavn: `posts/blog-posts/ÅÅÅÅ-MM-DD-slug.md` (eller `posts/writeups/…`), der slug matcher `[a-z0-9-]+`. Filer med
 andre navn ignoreres.
 
 ```markdown
@@ -106,30 +123,57 @@ Resten.
   lenker, bilder, `-`/`1.`-lister, `>`-sitater, `---`, to mellomrom gir `<br>`.
 - **Rå HTML escapes alltid.** Lenker/bilder med `javascript:`, `data:` o.l. blir `#`.
   Ikke legg til HTML-passthrough uten at eieren ber om det.
-- URL til et innlegg: `$post->url()` (gir `blog/post.php?p=<slug>`). Ingen pretty
+- URL til et innlegg: `$post->url()` (gir `blog/post.php?p=<slug>` eller `writeups/post.php?p=<slug>`). Ingen pretty
   URLs eller rewrite-regler.
 
-## Styling (assets/css/aero.css)
+## Styling (assets/css/)
 
-- Én fil, ingen preprocessor. Seksjoner merket med `/* ---------- Navn ---------- */`.
+- Ingen preprocessor. Delt i filer som alle lastes på alle sider, i denne rekkefølgen
+  (`$css` i header.php):
+  - `base.css`: variabler (`:root`), reset, ramme, knapper, kolonner, paneler, footer
+  - `header.css`: header, logo, beta-stjerna, faner, ticker
+  - `home.css`: forsiden (hero, skrivemaskin, kort, spill)
+  - `blog.css`: innlegg, tagger, pager (brukes også på forsiden)
+  - `sidebar.css`: sidebar-boksene, matrix-vinduet
+  - `404.css`: 404-dialogen
+  - `christmas.css`: juletemaet, lastes **bare** når `$isJul`
+- Mobil- og reduced-motion-regler ligger nederst i filen til komponenten de gjelder.
+- Seksjoner i filene er merket med `/* ---------- Navn ---------- */`.
 - Fargene ligger som CSS-variabler i `:root`: `--aqua-1..4/--aqua-edge`, `--green-*`,
   `--orange-*`, `--link`, `--link-hover`, `--panel`, `--panel-edge`.
 - Det blanke Aero-mønsteret er en gradient med hard kant på midten:
   `linear-gradient(to bottom, LYS 0%, MID 49%, MØRK 50%, LYS2 100%)` pluss
   `inset 0 1px 0 rgba(255,255,255,.75)`. Brukes på `.btn`, `.panel-head`,
   `.box-head`, faner og ticker.
-- **Juletema:** `body.jul` (satt av header.php når `$isJul`). Juleblokken nederst
-  i filen **redefinerer `--aqua-*` til rødt** og `--orange-*` til gull, så alt som
+- **Juletema:** `body.jul` (satt av header.php når `$isJul`). `christmas.css`
+  **redefinerer `--aqua-*` til rødt** og `--orange-*` til gull, så alt som
   bruker de variablene blir julefarget av seg selv. Spesifikke ting (header,
-  julekule-orb, `.lights`, snø på rammen, hero-tekst) overstyres med `.jul …`.
+  `.lights`, snø, hero-tekst) overstyres med `.jul …`.
+- Snøen oppå headeren er `.jul #wrap::before`: et snølag (480px-flis som gjentas) og
+  én snøhaug, begge innebygde SVG-er (data-URI). Den har flat bunn som hviler på
+  overkanten av det røde header-feltet, og endene tones ut med `mask-image`.
+  Eieren ville ikke ha runde snøballer. `body` har 40px padding øverst så haugen
+  ikke kuttes. I juletemaet har `#header` ekstra `padding-bottom` så innholdet
+  ligger over julelysene.
   Nye komponenter bør bruke variablene, så de virker i begge temaene.
 - `config.php` → `christmas`: `true` (alltid), `false` (av), `'auto'` (1. des–6. jan).
 - Bakgrunnen er bevisst en flat farge (`#1a3552`). Eieren ville ikke ha himmel,
   skyer eller bobler.
-- Mobil: én breakpoint, `@media (max-width: 760px)`, der kolonnene stables.
+- Tre kolonner: `#wrap` er 1000px, `#cols` er `190px 1fr 190px`. `body` er en
+  flex-kolonne og `#wrap` har `margin: auto`, så siden står midt på skjermen i høyden
+  når innholdet er kort.
+- Mobil: én breakpoint, `@media (max-width: 760px)`. Der stables kolonnene, fanene
+  brytes over flere rader, beta-stjerna blir mindre, og toppmenyen (`#header .topnav`)
+  skjules (de samme lenkene ligger i fanene og footeren). Eieren vil at siden skal
+  fungere på mobil uten at noe overlapper.
   `prefers-reduced-motion` skrur av animasjoner.
-- **Cache-busting:** stilarket lastes som `aero.css?v=N` i header.php. Øk `N`
-  når CSS-en endres. JS-filene har ingen versjon.
+- `matrix.exe` er stylet som et Windows 7-vindu (`.window` i sidebar.css):
+  halvgjennomsiktig blått glass og knapper som henger fra toppkanten med kant rundt
+  hele gruppen. Ikonene på `.min`/`.max`/`.x` er innebygde SVG-er. Selve matrix-flaten
+  er svart. Eieren vil ha glasset lyst og gjennomsiktig, ikke mørkt.
+- Logoen er bare tekst (`.logo-text` over `.logo-sub`). Den gamle orben er fjernet.
+- **Cache-busting:** stilarkene lastes som `?v=N` med `$cssVersion` i header.php.
+  Øk den når CSS-en endres. JS-filene har ingen versjon.
 
 ## JavaScript (assets/js/aero.js)
 
@@ -139,12 +183,20 @@ Resten.
 - Tastesnarveier: lista `shortcuts`, der `keys` er en streng eller en array av
   `KeyboardEvent.key`. Ignoreres når fokus er i input/textarea.
   Nå: `cydia`, `maven`, `github`, `old`, `snake`, `tetris`, `blogg`, Konami → `images/bonnie.webp`.
-- `matrix.exe`: canvas `#matrix` i sidebaren.
+- `matrix.exe`: canvas `#matrix` i venstre sidebar, tegnes på svart bakgrunn.
 
 ## Konvensjoner og fallgruver
 
 - **Escape alt output** med `e()`. Unntak er HTML fra `md_to_html()`/`excerptHtml()`,
   som allerede er trygg.
+- **Logikk øverst, HTML under** i alle filer i `inc/layout/` og `inc/views/`. Alle kall
+  (`url()`, `cfg()`, `no_date()`, metoder på `Post`) og ternærer regnes ut i
+  PHP-blokka øverst. Lister bygges om til arrays med ferdige verdier der (f.eks.
+  `$postItems`, `$tabItems`). I HTML-en står bare `<?= e($var) ?>`, egenskapsoppslag
+  og enkle `if`/`foreach` med `:`/`endif;`-syntaks. Ferdig HTML ligger i variabler
+  eller nøkler som slutter på `Html` (`$bodyHtml`, `'excerptHtml'`) og skrives ut uten `e()`.
+  Ikke bryt linjer inni attributtverdier. Alle malene deler scope (se over), så unngå
+  å gjenbruke navn som `$tags` eller `$archive` fra sidebar til midlertidige variabler.
 - **Alle `preg_*`-mønstre som leser tekst må ha `/u`.** Uten den matcher `\R` og `\s`
   enkeltbytes i UTF-8 og ødelegger æøå (`Å` = `C3 85`, og `0x85` er NEL).
 - Ikke anta mbstring. Bruk `contains_ci()` til søk, eller `function_exists`-fallback.
@@ -173,14 +225,16 @@ må de legges til i `rm -rf "$stage/…"`-lista i deploy.sh. Ellers blir de serv
 ## Kjente løse tråder
 
 - `old/` er fjernet fra branchen, men lenkene lever fortsatt:
-  - forsiden: klikk på den store teksten → `/old`, og Snake/Tetris-knappene
-    → `/snake`, `/tetris` (`inc/views/home.php`)
+  - forsiden: Snake/Tetris-knappene → `/snake`, `/tetris` (`inc/views/home.php`).
+    Den store teksten går til `https://0xd3adbeef.cloud/old`.
   - tastesnarveiene `old`, `snake`, `tetris` (`assets/js/aero.js`)
 
   De går til 404 så lenge ingenting serverer de stiene.
 - README.md beskriver fortsatt `nginx/0xd3adbeef.no.conf` og `setup`-kommandoer,
   men nginx-configen er ikke lenger i repoet.
-- Ubrukte bilder: `images/example.gif`, `images/forge.jpg`, `images/githubw.png`.
+- `.badges`/`.badge` i `sidebar.css` brukes ikke lenger (badges-boksen er fjernet).
+- `posts/writeups/` er tom. Git sporer ikke tomme mapper, så den forsvinner ved
+  kloning (og i deploy) til den får en fil.
 
 ## Eierens preferanser
 

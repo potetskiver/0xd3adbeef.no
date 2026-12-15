@@ -1,5 +1,9 @@
 <?php
 defined('AERO') || exit;
+/** 404-siden. Får: $msg */
+
+$homeUrl = url('/');
+$blogUrl = url('blog/');
 ?>
 <div class="panel center">
   <div class="dialog">
@@ -12,8 +16,8 @@ defined('AERO') || exit;
       </div>
     </div>
     <div class="dialog-btns">
-      <a class="btn btn-aqua" href="<?= e(url('/')) ?>">OK</a>
-      <a class="btn btn-silver" href="<?= e(url('blog/')) ?>">Til bloggen</a>
+      <a class="btn btn-aqua" href="<?= e($homeUrl) ?>">OK</a>
+      <a class="btn btn-silver" href="<?= e($blogUrl) ?>">Til bloggen</a>
     </div>
   </div>
 </div>

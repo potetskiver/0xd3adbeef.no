@@ -1,0 +1,41 @@
+/* ==========================================================================
+   404-dialog
+   ========================================================================== */
+
+/* ---------- 404-dialog ---------- */
+
+.dialog {
+  display: inline-block;
+  min-width: 300px;
+  max-width: 100%;
+  margin: 20px auto;
+  text-align: left;
+  border: 1px solid #335a78;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f4f7fa;
+  box-shadow: 0 8px 24px rgba(0, 30, 60, .35);
+}
+.dialog-bar {
+  padding: 5px 10px;
+  font-size: 12px;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255,255,255,.7);
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,.35) 0%, rgba(255,255,255,.08) 50%, rgba(255,255,255,0) 51%),
+    linear-gradient(to right, #284a63, #3d6d8f 60%, #2a4c66);
+}
+.dialog-body { display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: #fff; }
+.dialog-body p { margin: 4px 0 0; }
+.dialog-icon {
+  flex: 0 0 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font: bold 22px var(--head-font);
+  color: #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #ffe680, #f5b800 55%, #c78500);
+  box-shadow: 0 2px 4px rgba(0,0,0,.3);
+}
+.dialog-btns { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; border-top: 1px solid #dde5eb; }

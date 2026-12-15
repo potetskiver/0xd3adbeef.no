@@ -1,0 +1,161 @@
+/* ==========================================================================
+   JULETEMA  (body.jul, styres av 'christmas' i inc/config.php)
+   Blanke julekuler i stedet for blått glass.
+   ========================================================================== */
+
+.jul {
+  /* "aqua" blir julerødt, så alle knapper og overskrifter følger med */
+  --aqua-1: #ffb3a8;
+  --aqua-2: #e0392f;
+  --aqua-3: #b8141a;
+  --aqua-4: #e5483c;
+  --aqua-edge: #7d0b0f;
+
+  --orange-1: #fff1b0;
+  --orange-2: #f2c230;
+  --orange-3: #d79a00;
+  --orange-edge: #9a6c00;
+
+  --link: #a8161c;
+  --link-hover: #2e8b1f;
+  --panel-edge: #e6cfa6;
+}
+
+.jul #wrap { background: rgba(255, 255, 255, .22); }
+
+/* Snø oppå headeren: ujevnt lag bortover pluss én snøhaug. Flat bunn som hviler på
+   overkanten av det røde feltet (#wrap har 6px padding), og endene tynnes ut der
+   hjørnene runder av. */
+.jul #wrap::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -35px;
+  left: 8px;
+  right: 8px;
+  height: 42px;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' viewBox='0 0 480 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.7' stop-color='%23f4f8fc'/%3E%3Cstop offset='1' stop-color='%23dce8f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 8 C18 5 34 4 52 7 S84 10 104 6 S140 2 162 5 S190 9 214 8 S246 3 270 4 S300 8 322 7 S352 3 376 5 S414 10 436 8 S466 6 480 8 L480 16 L0 16 Z'/%3E%3C/svg%3E") 0 100% / 480px 18px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='34' viewBox='0 0 160 34'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.7' stop-color='%23f4f8fc'/%3E%3Cstop offset='1' stop-color='%23dce8f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 34 C16 33 28 28 40 20 C52 12 62 6 76 5 C88 4 96 8 104 12 C110 9 118 9 126 14 C136 21 148 31 160 34 Z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' opacity='.9' d='M54 13 C62 9 70 8 78 8'/%3E%3C/svg%3E") left 40px bottom 0 / 160px 34px no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  filter: drop-shadow(0 1px 1px rgba(120, 160, 200, .5));
+}
+
+.jul #header {
+  /* plass til julelysene langs bunnen (.lights, 26px) */
+  padding-bottom: 38px;
+  border-color: var(--aqua-edge);
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,.5) 0%, rgba(255,255,255,.1) 50%, rgba(255,255,255,0) 50.5%),
+    linear-gradient(to bottom, #e8473d 0%, #bd171d 55%, #9c0d12 56%, #c8282a 100%);
+}
+
+/* Stjerna blir gull */
+.jul .beta {
+  font-size: 11px;
+  text-shadow: 0 1px 1px rgba(120, 70, 0, .7);
+  background: radial-gradient(circle at 40% 30%, #fffbe0, #ffd84a 50%, #e0a400);
+}
+
+/* Julelys langs bunnen av headeren.
+   Pærene står med space-around, så hver pære har en like bred "plass" (100% / --n)
+   med pæra midt i. Snora er en bue per plass, gjentatt bortover: den henger ned til
+   midten (y = 8px), der pæra sitter, og går opp igjen mot neste. --n settes i header.php. */
+.lights {
+  --n: 40;
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 28px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  overflow: hidden;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='12' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M0 3 Q50 13 100 3' fill='none' stroke='%231f3a14' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / calc(100% / var(--n)) 12px repeat-x;
+}
+.lights i {
+  position: relative;
+  top: 11px; /* sokkelen (::before, 4px over) treffer snora i bunnen av buen */
+  width: 9px;
+  height: 14px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: #ff3b30;
+  box-shadow: 0 0 8px 2px rgba(255, 60, 50, .8);
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+.lights i::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: #2b3b22;
+}
+.lights i::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 3px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.7);
+}
+.lights i:nth-child(4n+2) { background: #4cd137; box-shadow: 0 0 8px 2px rgba(76, 209, 55, .8); animation-delay: .4s; }
+.lights i:nth-child(4n+3) { background: #ffd32a; box-shadow: 0 0 8px 2px rgba(255, 211, 42, .8); animation-delay: .8s; }
+.lights i:nth-child(4n)   { background: #3fa9f5; box-shadow: 0 0 8px 2px rgba(63, 169, 245, .8); animation-delay: 1.2s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .35; box-shadow: none; }
+}
+
+.jul #tabs { padding-top: 12px; }
+
+.jul #ticker {
+  border-color: #9a6c00;
+  background: linear-gradient(to bottom, #fffbe8, #fbefc4);
+}
+.jul .ticker-label {
+  background: linear-gradient(to bottom, #ffb3a8, #e0392f 49%, #b8141a 50%, #e5483c);
+  border-right-color: #7d0b0f;
+}
+.jul .ticker-text { color: #6b4a00; }
+.jul .ticker-text a { color: #a8161c; }
+
+.jul #cols { background: linear-gradient(to bottom, rgba(255, 249, 238, .95), rgba(255, 255, 255, .93) 200px); }
+
+.jul .hero {
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 0%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+    linear-gradient(to bottom, #fde9e6, #fffaf8);
+}
+.jul .hero-text {
+  color: #c0161d;
+  background: linear-gradient(to bottom, #ff8a7f 0%, #e0262a 50%, #9c0d12 51%, #d9302f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 1px rgba(110, 0, 0, .35));
+}
+.jul .hero-text:hover { filter: drop-shadow(0 0 8px rgba(255, 200, 60, .9)); }
+.jul #cursor { -webkit-text-fill-color: #e0262a; }
+
+.jul .card { border-color: #ead9bd; background: linear-gradient(to bottom, #fff 0%, #fffaf2 50%, #fbf0de 51%, #fffaf3 100%); }
+.jul .sub-head,
+.jul .post-title,
+.jul .post-body h2, .jul .post-body h3, .jul .post-body h4 { color: #8e1217; }
+.jul .rule,
+.jul .post-body hr { background-image: linear-gradient(to right, #d9b98a 50%, transparent 50%); }
+.jul .box { border-color: #dcc39a; }
+.jul .post-body :not(pre) > code { background: #fdf1e3; border-color: #efd9b9; }
+.jul #footer .topnav { color: #b59a72; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lights i { animation: none; }
+}

@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Sidebar-boksene
+   ========================================================================== */
+
+/* ---------- Sidebar ---------- */
+
+.box {
+  margin-bottom: 10px;
+  border: 1px solid #9fc6e0;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 1px 3px rgba(0, 60, 110, .15);
+  overflow: hidden;
+}
+.box-head {
+  margin: 0;
+  padding: 4px 10px;
+  font: bold 12px/1.4 var(--head-font);
+  color: #fff;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.3);
+  border-bottom: 1px solid var(--aqua-edge);
+  background: linear-gradient(to bottom, var(--aqua-1) 0%, var(--aqua-2) 49%, var(--aqua-3) 50%, var(--aqua-4) 100%);
+}
+.box-green .box-head {
+  border-bottom-color: var(--green-edge);
+  background: linear-gradient(to bottom, var(--green-1) 0%, var(--green-2) 49%, var(--green-3) 50%, var(--green-4) 100%);
+}
+.box-orange .box-head {
+  border-bottom-color: var(--orange-edge);
+  background: linear-gradient(to bottom, var(--orange-1) 0%, var(--orange-2) 49%, var(--orange-3) 50%, var(--orange-2) 100%);
+}
+.box-body { padding: 8px 10px; font-size: 12px; }
+.box-body p { margin: 0 0 6px; }
+.box-body p:last-child { margin: 0; }
+
+ul.arrows { margin: 0; padding: 0; list-style: none; }
+ul.arrows li { padding-left: 12px; position: relative; }
+ul.arrows li::before { content: "»"; position: absolute; left: 0; color: var(--green-2); font-weight: bold; }
+
+.tagcloud { line-height: 1.8; }
+.tagcloud a { margin-right: 4px; }
+
+.coffee {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-weight: bold;
+  font-size: 12px;
+}
+.coffee img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+  transition: transform .2s, box-shadow .2s;
+}
+.coffee:hover img { transform: scale(1.12) rotate(-4deg); box-shadow: 0 0 14px 4px rgba(255, 220, 0, .6); }
+
+/* Windows 7-vindu (matrix.exe): glassramme med knapper som henger fra toppkanten */
+.window {
+  position: relative;
+  margin-bottom: 10px;
+  padding: 0 6px 6px;
+  border: 1px solid rgba(0, 0, 0, .55);
+  border-radius: 7px 7px 5px 5px;
+  background:
+    /* myke skrå striper som i Aero-glasset */
+    linear-gradient(115deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.35) 32%, rgba(255,255,255,0) 44%,
+                            rgba(255,255,255,0) 58%, rgba(255,255,255,.25) 66%, rgba(255,255,255,0) 76%),
+    linear-gradient(to bottom, rgba(208, 226, 244, .72), rgba(160, 190, 222, .62));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .6),
+    0 3px 10px rgba(0, 20, 40, .35);
+}
+.window-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 24px;
+  font-size: 11px;
+}
+.window-title {
+  padding: 4px 0 0 2px;
+  color: #000;
+  text-shadow: 0 0 6px #fff, 0 0 10px #fff, 0 0 3px #fff;
+}
+
+/* Minimer / maksimer / lukk */
+.window-btns {
+  display: flex;
+  border: 1px solid rgba(0, 0, 0, .6);
+  border-radius: 0 0 5px 5px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .55);
+}
+.window-btns i {
+  width: 26px;
+  height: 18px;
+  background-repeat: no-repeat;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
+}
+.window-btns i + i { border-left: 1px solid rgba(0, 0, 0, .5); }
+.window-btns .min,
+.window-btns .max {
+  background-color: #b8cade;
+  background-image:
+    var(--icon),
+    linear-gradient(to bottom, #e3ebf4 0%, #c3d3e5 49%, #a7bdd4 50%, #c6d8ea 100%);
+}
+.window-btns .min {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect x='2.5' y='8.5' width='9' height='3.5' rx='.5' fill='%23fff' stroke='%23384b62'/%3E%3C/svg%3E");
+}
+.window-btns .max {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect x='1.5' y='1.5' width='11' height='10' fill='%23fff' stroke='%23384b62'/%3E%3Crect x='3.5' y='4.5' width='7' height='5' fill='%23b8cade' stroke='%23384b62'/%3E%3C/svg%3E");
+}
+.window-btns .x {
+  width: 44px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='13'%3E%3Cpath d='M3 2.5l9 8M12 2.5l-9 8' stroke='%23461a10' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M3 2.5l9 8M12 2.5l-9 8' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 70% 45% at 50% 100%, rgba(255, 170, 130, .8), rgba(255, 170, 130, 0)),
+    linear-gradient(to bottom, #eab0a2 0%, #d6735c 49%, #c4401f 50%, #cf5a3a 100%);
+}
+
+/* Klientflaten: mørk kant med lys strek utenfor */
+#matrix {
+  display: block;
+  width: 100%;
+  height: 110px;
+  border: 1px solid #000;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .5);
+  background: #000;
+}
+
+/* 80x15-knapper */
+.badges { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 12px 0 4px; }
+.badge {
+  display: inline-flex;
+  width: 80px;
+  height: 15px;
+  font: bold 8px/13px Verdana, sans-serif;
+  border: 1px solid #000;
+  text-decoration: none !important;
+  overflow: hidden;
+}
+.badge b {
+  padding: 0 3px;
+  color: #fff;
+  background: #555;
+  border-right: 1px solid #fff;
+}
+.badge span { flex: 1; padding: 0 3px; text-align: center; color: #fff; }
+.b-orange { background: #f60; }
+.b-blue   { background: #4f5b93; }
+.b-green  { background: #3c9c1d; }
+.b-aqua   { background: #1b8bd0; }
+.b-red    { background: #c22; }
+
+/* ---------- Prosjektkort i høyre sidebar ---------- */
+/* Samme .card som i home.css, bare mindre og i én kolonne. */
+
+#sidebar-right .cards { grid-template-columns: 1fr; gap: 6px; }
+#sidebar-right .card {
+  grid-template-columns: 32px 1fr;
+  column-gap: 8px;
+  padding: 6px;
+  border-radius: 8px;
+}
+#sidebar-right .card:hover {
+  transform: none;
+  box-shadow: inset 0 1px 0 #fff, 0 0 6px 1px rgba(108, 198, 52, .45);
+}
+#sidebar-right .card-icon,
+#sidebar-right .card-icon::after { width: 32px; height: 32px; border-radius: 7px; }
+#sidebar-right .card-title { font-size: 12px; }
+#sidebar-right .card-desc { font-size: 10px; line-height: 1.3; }

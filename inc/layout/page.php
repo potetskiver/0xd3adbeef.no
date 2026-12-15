@@ -1,7 +1,7 @@
 <?php
 defined('AERO') || exit;
 
-// Sideoppsett: header, innhold + sidebar i to kolonner, footer.
+// Sideoppsett: header, tre kolonner (sidebar | innhold | sidebar-right), footer.
 require __DIR__ . '/header.php';
 ?>
   <div id="cols">
@@ -10,6 +10,7 @@ require __DIR__ . '/header.php';
     </div>
 
 <?php require __DIR__ . '/sidebar.php'; ?>
+<?php require __DIR__ . '/sidebar-right.php'; ?>
   </div>
 
 <?php require __DIR__ . '/footer.php';
