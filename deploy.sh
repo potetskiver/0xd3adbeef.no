@@ -72,6 +72,10 @@ git archive --format=tar "refs/heads/$BRANCH" | tar -x -C "$stage"
 rm -rf "$stage/deploy.sh" "$stage/README.md" "$stage/.gitignore" "$stage/.gitattributes" \
        "$stage/data/.gitignore"
 find "$stage" -name '.DS_Store' -delete
+# Rettigheter settes her og ikke med rsync --chmod, som macOS sin rsync ikke kan
+find "$stage" -type d -exec chmod 755 {} +
+find "$stage" -type f -exec chmod 644 {} +
+chmod 755 "$stage"
 
 if command -v php >/dev/null; then
   say "Sjekker PHP-syntaks"
@@ -87,7 +91,6 @@ fi
 
 rsync_opts=(
   -rlptz --delete --delay-updates
-  --chmod=D755,F644
   --filter='P data/'          # beskytt telleren mot --delete
   --exclude='data/counter.txt'
   --itemize-changes
@@ -121,8 +124,6 @@ else
   if [[ "$(id -un)" != "$DEPLOY_USER" ]]; then
     command -v sudo >/dev/null || die "Du er ikke $DEPLOY_USER, og sudo mangler."
     as_user=(sudo -u "$DEPLOY_USER")
-    chmod 755 "$stage"   # så $DEPLOY_USER kan lese staging-mappa
-    chmod -R a+rX "$stage"
   fi
   say "Deployer lokalt til $DEPLOY_PATH som $DEPLOY_USER"
   ${as_user[@]+"${as_user[@]}"} test -d "$DEPLOY_PATH" -a -w "$DEPLOY_PATH" \
