@@ -1,47 +1,62 @@
 :root {
-  --green: rgba(0,255,0,0.3);
-  --black-bg: rgba(0,0,0,0.4);
+  --green: rgba(0, 255, 0, 0.3);
+  --black-bg: rgba(0, 0, 0, 0.4);
   --yellow: rgba(238, 255, 0, 0.3);
+  --button-size: 4rem;
+  --button-gap: 2rem;
+  --coffee-size: 3rem;
+  --footer-text-size: 1.125rem;
 }
 
-/* Main page */
-
-html, body {
+html,
+body {
+  width: 100%;
+  height: 100%;
   margin: 0;
   padding: 0;
-  background: black;
   overflow: hidden;
-  height: 100%;
+  background: black;
   color: white;
 }
 
 @font-face {
-  font-family: 'Minecraft';
-  src: url('/fonts/Minecraft.ttf') format('truetype');
+  font-family: "Minecraft";
+  src: url("/fonts/Minecraft.ttf") format("truetype");
 }
 
 @keyframes rainbow {
-  0% { color: red; }
-  24% { color: lime; }
-  40% { color: cyan; }
-  60% { color: blue; }
-  85% { color: purple; }
-  100% { color: red; }
+  0% {
+    color: red;
+  }
+  24% {
+    color: lime;
+  }
+  40% {
+    color: cyan;
+  }
+  60% {
+    color: blue;
+  }
+  85% {
+    color: purple;
+  }
+  100% {
+    color: red;
+  }
 }
 
 #cursor {
-  font-weight: bold;
-  margin-left: 2px;
-  color: white;
   display: inline-block;
   height: 1em;
-  vertical-align: middle;
-  font-size: 1em;
+  margin-left: 0.125em;
   overflow: hidden;
+  color: white;
+  font-size: 1em;
+  font-weight: bold;
   line-height: 0.9;
+  vertical-align: middle;
 }
 
-/* matrix greia */
 canvas {
   position: absolute;
   top: 0;
@@ -49,104 +64,114 @@ canvas {
   z-index: 0;
 }
 
-/* Midten av siden */
 .center-container {
   position: absolute;
   top: 30%;
   left: 50%;
-  transform: translate(-50%, -30%);
   display: flex;
   flex-direction: column;
   align-items: center;
   width: fit-content;
-  min-width: 0;
+  transform: translate(-50%, -30%);
 }
 
-/* 0xd3adbeef */
 .main-text {
-  position: static;
-  margin-bottom: 2vh;
-  font-size: clamp(32px, 8vw, 64px);
-  font-family: 'Minecraft', monospace;
+  margin: 0 0 2vh;
+  font-family: "Minecraft", monospace;
+  font-size: clamp(2rem, 8vw, 4rem);
   animation: rainbow 5s linear infinite;
-  z-index: 0;
 }
 
-/* Knapper */
 .button-row {
-  position: static;
-  margin-top: 0;
-  transform: none;
   display: flex;
-  z-index: 1;
-  justify-content: center;
   align-items: center;
-  flex-direction: row;
+  justify-content: center;
+  gap: var(--button-gap);
+  width: fit-content;
   opacity: 0;
   pointer-events: none;
   transition: opacity 1s ease;
-  width: fit-content;
-  min-width: 384px;
-  gap: 32px;
 }
 
-.button-row, footer {
-    will-change: opacity;
-}
-
-.button-row.fade-in, 
+.button-row.fade-in,
 .footer.fade-in {
   opacity: 1;
   pointer-events: auto;
 }
 
-.link-btn img, 
-.github-btn img {
-  height: 64px;
-  width: 64px;
-}
-
+.button-row img,
 .coffee-btn img {
-  height: 48px;
-  width: 48px;
-}
-
-.link-btn img, 
-.coffee-btn img {
-  border-radius: 16px; /* Knapper med avrundede hjørner */
-}
-
-.github-btn img {
-  border-radius: 50%; /* GitHub knappen er rund */
-}
-
-.link-btn img, 
-.coffee-btn img, 
-.github-btn img {
-  box-shadow: 0 2px 8px var(--black-bg);
-  transition: transform 0.2s;
+  display: block;
   object-fit: cover;
-
-  will-change: transform, box-shadow;
+  box-shadow: 0 0.125rem 0.5rem var(--black-bg);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.link-btn img:hover, 
-.github-btn img:hover,
-.coffee-btn img:hover {
-  transform: scale(1.18);
+.button-row img {
+  width: var(--button-size);
+  height: var(--button-size);
 }
 
-.link-btn img:hover, 
-.github-btn img:hover {
-  box-shadow: 0 8px 32px 16px var(--green);
+.coffee-btn img {
+  width: var(--coffee-size);
+  height: var(--coffee-size);
 }
 
-.coffee-btn img:hover {
-  box-shadow: 0 8px 32px 16px var(--yellow);
+.link-btn img,
+.coffee-btn img {
+  border-radius: 1rem;
 }
 
-.footer,
-.footer-flex,
+.github-btn img {
+  border-radius: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-row img:hover,
+  .coffee-btn img:hover {
+    transform: scale(1.18);
+  }
+
+  .link-btn img:hover,
+  .github-btn img:hover {
+    box-shadow: 0 0.5rem 2rem 1rem var(--green);
+  }
+
+  .coffee-btn img:hover {
+    box-shadow: 0 0.5rem 2rem 1rem var(--yellow);
+  }
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.625rem;
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 0.875rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2s ease;
+}
+
+.footer-flex {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: fit-content;
+  margin: 0 auto;
+}
+
 .footer-texts {
   display: flex;
   flex-direction: column;
@@ -155,88 +180,39 @@ canvas {
   text-align: center;
 }
 
-.footer {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  padding: 10px;
-  color: white;
-  font-size: 14px;
-
-  align-items: center;
-  justify-content: center;
-
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 2s ease;
-}
-
-.footer-flex {
-  gap: 12px;
-  width: fit-content;
-  margin: 0 auto;
-
-  flex-direction: row-reverse; /* Putt denna i mobil-media for å få ikonet over teksten */
-}
-
 .footer-texts p {
   margin: 0;
-  animation: rainbow 5s linear infinite;
-  font-size: 18px;
+  font-size: var(--footer-text-size);
   line-height: 1.2;
+  animation: rainbow 5s linear infinite;
 }
 
-/* telefon */
-@media (max-width: 768px) {
+@media (max-width: 48em) {
+  :root {
+    --button-size: 3rem;
+    --button-gap: 1.25rem;
+  }
+
   .center-container {
     top: 20%;
     transform: translate(-50%, 0);
   }
 
   .main-text {
-    font-size: 56px;
-    margin-bottom: 1.75vh;
-    text-align: center;
     width: fit-content;
-  }
-
-  .button-row {
-    gap: 20px;
-  }
-
-  .link-btn img,
-  .github-btn img {
-    height: 48px;
-    width: 48px;
-  }
-
-  .link-btn img:hover,
-  .coffee-btn img:hover,
-  .github-btn img:hover {
-    box-shadow: none;
-    transform: none;
-    opacity: 1;
-  }
-
-  .footer-flex {
-    flex-direction: row-reverse;
-  }
-  .footer-texts p {
-    font-size: 14px;
+    margin-bottom: 1.75vh;
+    font-size: clamp(2rem, 14vw, 3.5rem);
+    text-align: center;
   }
 }
 
-/* mindre skjerm */
-@media (max-width: 1800px), (max-height: 768px) {
-  .footer-texts p {
-    font-size: 14px;
+@media (max-width: 112.5em), (max-height: 48em) {
+  :root {
+    --coffee-size: 2rem;
+    --footer-text-size: 0.875rem;
   }
-  .coffee-btn img {
-    height: 32px;
-    width: 32px;
 
-    border-radius: 8px; /* Halv størrelse = halv border */
+  .coffee-btn img {
+    border-radius: 0.5rem;
   }
 }
