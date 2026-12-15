@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Deployer 2007-versjonen av 0xd3adbeef.no til /var/www/public-2007
+# Deployer 2007-versjonen av 0xd3adbeef.no til /var/www/html/public-2007
 # som brukeren potetskiver.
 #
 #   ./deploy.sh                  # kjøres på serveren selv
@@ -13,7 +13,7 @@
 #
 # Miljøvariabler:
 #   DEPLOY_USER   (standard: potetskiver)
-#   DEPLOY_PATH   (standard: /var/www/public-2007)
+#   DEPLOY_PATH   (standard: /var/www/html/public-2007)
 #   DEPLOY_HOST   (alternativ til første argument)
 #   WEB_GROUP     gruppen PHP kjører som, får skrive i data/ (standard: www-data)
 #   DRY_RUN       sett til 1 for tørrkjøring
@@ -21,7 +21,7 @@
 set -euo pipefail
 
 DEPLOY_USER="${DEPLOY_USER:-potetskiver}"
-DEPLOY_PATH="${DEPLOY_PATH:-/var/www/public-2007}"
+DEPLOY_PATH="${DEPLOY_PATH:-/var/www/html/public-2007}"
 DEPLOY_HOST="${1:-${DEPLOY_HOST:-}}"
 WEB_GROUP="${WEB_GROUP:-www-data}"
 BRANCH="web-2007"
@@ -69,7 +69,7 @@ say "Pakker ut $BRANCH @ $(git rev-parse --short "$BRANCH")"
 git archive --format=tar "refs/heads/$BRANCH" | tar -x -C "$stage"
 
 # Ting som ikke skal ut på nettet
-rm -rf "$stage/deploy.sh" "$stage/README.md" "$stage/.gitignore" "$stage/.gitattributes" \
+rm -rf "$stage/deploy.sh" "$stage/nginx" "$stage/README.md" "$stage/.gitignore" "$stage/.gitattributes" \
        "$stage/data/.gitignore"
 find "$stage" -name '.DS_Store' -delete
 # Rettigheter settes her og ikke med rsync --chmod, som macOS sin rsync ikke kan

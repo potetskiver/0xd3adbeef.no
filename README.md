@@ -43,15 +43,10 @@ Innstillinger, blant annet `christmas` (`true` / `false` / `'auto'`), ligger i `
 DRY_RUN=1 ./deploy.sh ...   # se hva som ville skjedd
 ```
 
-Skriptet deployer **alltid branchen `web-2007`**, uansett hvilken branch du står på. Det rsyncer siste commit på branchen til `/var/www/public-2007` som brukeren `potetskiver`. `data/` (besøkstelleren) blir aldri overskrevet.
+Skriptet deployer **alltid branchen `web-2007`**, uansett hvilken branch du står på. Det rsyncer siste commit på branchen til `/var/www/html/public-2007` som brukeren `potetskiver`. `data/` (besøkstelleren) blir aldri overskrevet.
 
-Webserveren må kjøre PHP 8.1 eller nyere, med `/var/www/public-2007` som document root.
+### nginx
 
-* **Apache:** `.htaccess`-filene i `inc/`, `posts/` og `data/` stenger dem ute (krever `AllowOverride All`, eller minst `AuthConfig`).
-* **nginx:** legg til
-
-  ```nginx
-  location ~ ^/(inc|posts|data)/ { deny all; }
-  ```
+[`nginx/0xd3adbeef.no.conf`](nginx/0xd3adbeef.no.conf) serverer `0xd3adbeef.no` fra `/var/www/html/public-2007`, sender `www.` og http videre til `https://0xd3adbeef.no` og stenger ute `inc/`, `posts/` og `data/`. Den forutsetter et Let's Encrypt-sertifikat og PHP-FPM (8.1 eller nyere) på `/run/php/php-fpm.sock`. Installasjon står øverst i filen. Configen deployes ikke av `deploy.sh`.
 
 Besøkstelleren trenger at PHP kan skrive i `data/`. Deploy-skriptet prøver å sette gruppen til `www-data` (overstyr med `WEB_GROUP=`) og sier fra hvis det ikke går.

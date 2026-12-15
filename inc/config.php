@@ -11,7 +11,7 @@ return [
     'base_path'   => '',
 
     // Brukes i RSS. Tom = utledes fra forespørselen.
-    'base_url'    => '',
+    'base_url'    => 'https://0xd3adbeef.no',
 
     // Juletema: true = alltid på, false = av, 'auto' = 1. des til 6. jan.
     'christmas'      => true,
