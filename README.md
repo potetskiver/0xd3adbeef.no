@@ -37,13 +37,15 @@ Innstillinger, blant annet `christmas` (`true` / `false` / `'auto'`), ligger i `
 
 ## Deploy
 
+`deploy.sh` er frittstående og trenger ikke repoet. Kopier det til deploy-mappa på serveren og kjør det derfra:
+
 ```sh
-./deploy.sh min-server.no   # fra egen maskin, via ssh som potetskiver
-./deploy.sh                 # direkte på serveren
-DRY_RUN=1 ./deploy.sh ...   # se hva som ville skjedd
+./deploy.sh              # deploy
+./deploy.sh --dry-run    # se hva som ville skjedd
+./deploy.sh --help
 ```
 
-Skriptet deployer **alltid branchen `web-2007`**, uansett hvilken branch du står på. Det rsyncer siste commit på branchen til `/var/www/html/public-2007` som brukeren `potetskiver`. `data/` (besøkstelleren) blir aldri overskrevet.
+Skriptet kloner branchen `web-2007` fra GitHub til en tmp-mappe, sjekker PHP-syntaksen og rsyncer resultatet til `/var/www/html/public-2007` som brukeren `potetskiver`. Kjører du det som en annen bruker, bytter det selv til `potetskiver` med sudo. `data/` (besøkstelleren) blir aldri overskrevet. Serveren trenger `git` og `rsync`, og helst `php-cli` for syntakssjekken.
 
 ### nginx
 
