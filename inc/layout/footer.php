@@ -99,6 +99,9 @@ foreach ($tags as $tag => $count):
     </div>
     <div class="rule" aria-hidden="true"></div>
     <div class="footer-flex">
+      <div>
+        <p><a href="mailto:<?= e(cfg('email')) ?>">© <?= date('Y') ?> <?= e(cfg('site_name')) ?></a> · Made with ❤️ by <?= e(cfg('author')) ?></p>
+      </div>
       <div class="counter" title="Antall besøkende">
         <span class="counter-label">Besøkende:</span>
         <span class="counter-digits"><?php foreach (str_split(counter_digits()) as $d): ?><i><?= e($d) ?></i><?php endforeach; ?></span>

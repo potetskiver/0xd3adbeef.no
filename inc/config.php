@@ -3,7 +3,7 @@ defined('AERO') || exit;
 
 return [
     'site_name'   => '0xd3adbeef',
-    'tagline'     => 'Personlig hjemmeside & weblogg',
+    'tagline'     => 'Personlig hjemmeside & web-blogg',
     'author'      => 'Alexander',
     'email'       => 'alex@0xd3adbeef.no',
 
