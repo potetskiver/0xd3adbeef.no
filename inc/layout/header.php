@@ -30,7 +30,7 @@ $tabs = [
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="0xd3adbeef">
-  <meta name="keywords" content="0xd3adbeef, blogg, snake, cydia, minecraft, forge, maven">
+  <meta name="keywords" content="0xd3adbeef, blogg, cydia, minecraft">
   <meta name="description" content="<?= e($description ?? '0xd3adbeef - ' . cfg('tagline')) ?>">
   <title><?= e(cfg('site_name')) ?><?= $title !== '' ? ' :: ' . e($title) : '' ?></title>
   <link rel="icon" href="<?= e(url('favicon.ico')) ?>">

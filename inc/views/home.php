@@ -2,10 +2,10 @@
 defined('AERO') || exit;
 
 $projects = [
-    ['Sprinting Key', 'Minecraft-mod som gir deg en egen sprint-tast.', 'https://www.curseforge.com/minecraft/mc-mods/sprinting-key', 'images/SprintingKey.png', true],
-    ['BSOD',          'Blåskjerm som tjeneste. Du vet du vil.',          'https://bsod.no',                                             'images/bsod.png',         true],
-    ['Cydia Repo',    'Min egen repo for jailbreak-tweaks.',             'http://cydia.0xd3adbeef.no',                                  'images/cydia.png',        false],
-    ['GitHub',        'Kildekoden til alt sammen (nesten).',             'https://github.com/potetskiver',                              'images/github.png',       true],
+    ['Sprinting Key', 'Minecraft-mod for eldre versjoner som gir deg en egen løpeknapp', 'https://www.curseforge.com/minecraft/mc-mods/sprinting-key', 'images/SprintingKey.png', true],
+    ['BSOD',          'Spillstudioet jeg er en del av. Lightswitch kommer snart!',          'https://bsod.no',                                             'images/bsod.png',         true],
+    ['Cydia Repo',    'Min egen repo for jailbreak-tweaks',             'http://cydia.0xd3adbeef.no',                                  'images/cydia.png',        false],
+    ['GitHub',        'GitHub profilen min',             'https://github.com/potetskiver',                              'images/github.png',       true],
 ];
 $games = [
     ['Snake',  'https://0xd3adbeef.no/snake',  'images/snake.png'],
