@@ -1,7 +1,10 @@
-//snøfall
+// Snøfall. Lastes bare inn i desember og fram til 6. januar (se header.php).
 (() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   const snow = document.createElement('canvas');
-  snow.style.cssText = 'position:fixed;top:0;left:0;z-index:2;pointer-events:none;';
+  snow.setAttribute('aria-hidden', 'true');
+  snow.style.cssText = 'position:fixed;top:0;left:0;z-index:50;pointer-events:none;';
   document.body.appendChild(snow);
   const ctx = snow.getContext('2d');
 
@@ -22,7 +25,9 @@
 
   function fall() {
     ctx.clearRect(0, 0, snow.width, snow.height);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.shadowColor = 'rgba(120, 180, 230, 0.8)';
+    ctx.shadowBlur = 3;
     ctx.beginPath();
     flakes.forEach(f => {
       f.y += f.speed;
