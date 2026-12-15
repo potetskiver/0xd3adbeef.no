@@ -216,3 +216,16 @@ canvas {
     border-radius: 0.5rem;
   }
 }
+
+@media (min-width: 112.5em) and (min-height: 48em) {
+  :root {
+    --button-size: max(4rem, 4vw);
+    --button-gap: max(2rem, 2vw);
+    --coffee-size: max(3rem, 3vw);
+    --footer-text-size: max(1.125rem, 1.5vw);
+  }
+
+  .main-text {
+    font-size: max(4rem, 8vw);
+  }
+}
