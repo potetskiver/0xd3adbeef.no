@@ -73,7 +73,7 @@ rev="$(git -C "$stage" log -1 --format='%h %s')"
 ok "Hentet $rev"
 
 # Ting som ikke skal ut på nettet
-rm -rf "$stage/.git" "$stage/deploy.sh" "$stage/nginx" "$stage/README.md" \
+rm -rf "$stage/.git" "$stage/deploy.sh" "$stage/CLAUDE.md" "$stage/nginx" "$stage/README.md" \
        "$stage/.gitignore" "$stage/.gitattributes" "$stage/data/.gitignore"
 find "$stage" -name '.DS_Store' -delete
 find "$stage" -type d -exec chmod 755 {} +
