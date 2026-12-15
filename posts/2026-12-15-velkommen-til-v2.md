@@ -4,12 +4,13 @@ date: 2026-12-15 12:00
 tags: meta, nettside
 mood: 🎄 juleglad
 ---
-Siden har fått en real makeover, rett fra 2007: blankt glass, julekuler og julelys. Nå er det også en **blogg** her!
+Siden har fått en rèal makeover, eller en makeunder? Spørs på hvordan du ser på det, men jeg synes nå dette er veldig *fetch*, det er til og med en **blog** her nå... Wow!
 
 <!-- more -->
 
 Alt det gamle er fortsatt med:
 
-- Klikk på den store teksten på forsiden for den *aller* gamle siden
-- Hemmelige tastatursnarveier (du vet hvilke)
-- Snø i desember 🎄
+- Klikk på den store teksten på forsiden for den *aller* eldste siden
+- Easter eggs som før!
+- Juletema!
+- Fjernet Herobrine.

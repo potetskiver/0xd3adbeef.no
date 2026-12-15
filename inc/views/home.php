@@ -13,9 +13,8 @@ $games = [
 ];
 ?>
 <div class="panel hero">
-  <!-- Klikk på teksten for den gamle siden, akkurat som før -->
-  <a id="maintext" class="hero-text" href="https://0xd3adbeef.no/old" data-text="<?= e(cfg('site_name')) ?>"><?= e(cfg('site_name')) ?></a>
-  <p class="hero-sub fade"><?= ($isJul ?? false) ? '🎄 God jul, og velkommen til min lille krok av internett! 🎅' : 'Velkommen til min lille krok av internett! ✨' ?></p>
+  <a id="maintext" class="hero-text" href="https://0xd3adbeef.cloud/old" data-text="<?= e(cfg('site_name')) ?>"><?= e(cfg('site_name')) ?></a>
+  <p class="hero-sub fade"><?= ($isJul ?? false) ? 'Mærry Krissmass, vælkømmin åt mej!' : 'Vælkømmin åt mej!' ?></p>
 </div>
 
 <div class="panel fade" id="prosjekter">
@@ -31,13 +30,6 @@ $games = [
   </div>
 
   <div class="rule" aria-hidden="true"></div>
-
-  <h3 class="sub-head">Spill i nettleseren</h3>
-  <div class="games">
-<?php foreach ($games as [$name, $href, $img]): ?>
-    <a class="game" href="<?= e($href) ?>"><img src="<?= e(url($img)) ?>" alt="<?= e($name) ?>"></a>
-<?php endforeach; ?>
-  </div>
 </div>
 
 <div class="panel fade">
