@@ -43,14 +43,6 @@
   --head-font: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
 }
 
-/* Samsung Internet ignorerer color-scheme og mørklegger siden selv i mørk modus,
-   men lar den være hvis siden har egne regler for mørk modus. Denne blokka er det
-   signalet: siden skal se lik ut i mørk modus som i lys. */
-@media (prefers-color-scheme: dark) {
-  :root { color-scheme: light only; }
-  html, body { background-color: #1a3552; }
-}
-
 * { box-sizing: border-box; }
 
 html { min-height: 100%; }
