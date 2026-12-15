@@ -74,16 +74,13 @@ foreach ($tags as $tag => $count):
         </div>
       </div>
 
-      <div class="badges">
-        <a href="<?= e(url('blog/rss.php')) ?>" class="badge"><b>RSS</b><span class="b-orange">FEED</span></a>
-        <span class="badge"><b>PHP</b><span class="b-blue"><?= PHP_MAJOR_VERSION ?>.X</span></span>
-        <span class="badge"><b>WEB</b><span class="b-green">2.0</span></span>
-        <?php if ($isJul): ?>
-        <span class="badge"><b>JUL</b><span class="b-red">ON</span></span>
-<?php else: ?>
-        <span class="badge"><b>AERO</b><span class="b-aqua">ON</span></span>
-<?php endif; ?>
-        <span class="badge"><b>NO</b><span class="b-red">IE6</span></span>
+      <div class="box">
+        <h3 class="box-head">Sjekk ut!</h3>
+        <div class="box-body small">
+          <a href="https://sakerhetssm.se" target="_blank" rel="noopener" class="coffee">
+            <span>SäkerhetsSM!</span>
+          </a>
+        </div>
       </div>
 
     </div><!-- /#sidebar -->
