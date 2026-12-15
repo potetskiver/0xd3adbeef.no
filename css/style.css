@@ -219,13 +219,13 @@ canvas {
 
 @media (min-width: 112.5em) and (min-height: 48em) {
   :root {
-    --button-size: clamp(4rem, 2vw, 5rem);
+    --button-size: clamp(4rem, 2vw, 4.5rem);
     --button-gap: clamp(2rem, 1.5vw, 3rem);
-    --coffee-size: clamp(3rem, 2vw, 4rem);
+    --coffee-size: clamp(3rem, 2vw, 3.5rem);
     --footer-text-size: clamp(1.125rem, 1vw, 1.5rem);
   }
 
   .main-text {
-    font-size: clamp(4rem, 3vw, 6rem);
+    font-size: clamp(4rem, 2.5vw, 4.5rem);
   }
 }
