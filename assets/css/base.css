@@ -10,6 +10,9 @@
 }
 
 :root {
+  /* Alltid lyst tema, også når telefonen står i mørk modus */
+  color-scheme: light only;
+
   --text: #1d2b36;
   --muted: #5d7385;
   --link: #0a5d8a;

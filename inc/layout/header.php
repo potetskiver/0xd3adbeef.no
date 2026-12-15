@@ -38,7 +38,7 @@ if ($latest) {
 }
 
 // Stilark, i denne rekkefølgen. Øk $cssVersion når CSS-en endres.
-$cssVersion = 13;
+$cssVersion = 14;
 $css = ['base', 'header', 'home', 'blog', 'sidebar', '404'];
 if ($isJul) {
     $css[] = 'christmas';
@@ -77,6 +77,8 @@ foreach ($tabs as $key => [$label, $href, $glyph, $icon]) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Alltid lyst tema: hindrer at telefonens mørk modus mørklegger siden automatisk -->
+  <meta name="color-scheme" content="light only">
   <meta name="author" content="0xd3adbeef">
   <meta name="keywords" content="0xd3adbeef, blogg, cydia, minecraft">
   <meta name="description" content="<?= e($metaDesc) ?>">
