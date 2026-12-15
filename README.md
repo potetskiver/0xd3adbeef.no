@@ -47,6 +47,29 @@ Innstillinger, blant annet `christmas` (`true` / `false` / `'auto'`), ligger i `
 
 Skriptet kloner branchen `web-2007` fra GitHub til en tmp-mappe, sjekker PHP-syntaksen og rsyncer resultatet til `/var/www/html/public-2007` som brukeren `potetskiver`. Kjører du det som en annen bruker, bytter det selv til `potetskiver` med sudo. `data/` (besøkstelleren) blir aldri overskrevet. Serveren trenger `git` og `rsync`, og helst `php-cli` for syntakssjekken.
 
+### Førstegangsoppsett på serveren
+
+```sh
+# Pakker
+sudo apt install git rsync php-fpm php-cli php-mbstring
+
+# Mappa, eid av potetskiver
+sudo mkdir -p /var/www/html/public-2007
+sudo chown potetskiver:www-data /var/www/html/public-2007
+
+# potetskiver i www-data, så deploy kan gi PHP skrivetilgang til data/
+sudo usermod -aG www-data potetskiver
+
+# Sjekk at PHP-FPM faktisk kjører som www-data
+grep -E '^(user|group)' /etc/php/*/fpm/pool.d/www.conf
+
+# Sertifikat + nginx
+sudo certbot certonly --nginx -d 0xd3adbeef.no -d www.0xd3adbeef.no
+sudo cp nginx/0xd3adbeef.no.conf /etc/nginx/sites-available/0xd3adbeef.no
+sudo ln -sf /etc/nginx/sites-available/0xd3adbeef.no /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+```
+
 ### nginx
 
 [`nginx/0xd3adbeef.no.conf`](nginx/0xd3adbeef.no.conf) serverer `0xd3adbeef.no` fra `/var/www/html/public-2007`, sender `www.` og http videre til `https://0xd3adbeef.no` og stenger ute `inc/`, `posts/` og `data/`. Den forutsetter et Let's Encrypt-sertifikat og PHP-FPM (8.1 eller nyere) på `/run/php/php-fpm.sock`. Installasjon står øverst i filen. Configen deployes ikke av `deploy.sh`.
