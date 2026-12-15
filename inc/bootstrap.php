@@ -34,19 +34,6 @@ function url(string $path = '/'): string
     return rtrim((string) cfg('base_path'), '/') . '/' . ltrim($path, '/');
 }
 
-/** Absolutt URL (for RSS). */
-function abs_url(string $path = '/'): string
-{
-    $base = (string) cfg('base_url');
-    if ($base === '') {
-        $https = ($_SERVER['HTTPS'] ?? '') !== '' && ($_SERVER['HTTPS'] ?? '') !== 'off'
-            || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
-        $host = preg_replace('/[^A-Za-z0-9.\-:]/', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
-        $base = ($https ? 'https' : 'http') . '://' . $host;
-    }
-    return rtrim($base, '/') . url($path);
-}
-
 /** Norsk datoformat: 24. desember 2026 */
 function no_date(DateTimeImmutable $d): string
 {
@@ -71,9 +58,7 @@ function contains_ci(string $haystack, string $needle): bool
 function render(string $view, array $vars = []): void
 {
     extract($vars, EXTR_SKIP);
-    require ROOT . '/inc/layout/header.php';
-    require ROOT . '/inc/views/' . $view . '.php';
-    require ROOT . '/inc/layout/footer.php';
+    require ROOT . '/inc/layout/page.php';
 }
 
 function not_found(string $msg = 'Fant ikke siden du lette etter.'): never

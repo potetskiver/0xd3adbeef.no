@@ -56,14 +56,9 @@ final class Post
         return preg_replace('/^<!--\s*more\s*-->\s*$/mu', '', $this->body);
     }
 
-    public function path(): string
-    {
-        return 'blog/post.php?p=' . rawurlencode($this->slug);
-    }
-
     public function url(): string
     {
-        return url($this->path());
+        return url('blog/post.php?p=' . rawurlencode($this->slug));
     }
 
     public function plainText(): string

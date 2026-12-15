@@ -10,9 +10,6 @@ return [
     // Settes hvis siden ikke ligger i webroot, f.eks. '/2007'. Uten trailing slash.
     'base_path'   => '',
 
-    // Brukes i RSS. Tom = utledes fra forespørselen.
-    'base_url'    => 'https://0xd3adbeef.no',
-
     // Juletema: true = alltid på, false = av, 'auto' = 1. des til 6. jan.
     'christmas'      => true,
 

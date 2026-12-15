@@ -31,7 +31,7 @@ Resten av innlegget.
 * `draft: true` skjuler innlegget.
 * Innlegg med dato fram i tid dukker opp av seg selv når tiden er inne.
 * Rå HTML blir escapet, så skriv i markdown (se `posts/2026-12-14-slik-skriver-du-innlegg.md`).
-* RSS: `/blog/rss.php`. Søk, tagger og månedsarkiv ligger på `/blog/`.
+* Søk, tagger og månedsarkiv ligger på `/blog/`.
 
 Innstillinger, blant annet `christmas` (`true` / `false` / `'auto'`), ligger i `inc/config.php`.
 

@@ -13,5 +13,3 @@ Alt det gamle er fortsatt med:
 - Klikk på den store teksten på forsiden for den *aller* gamle siden
 - Hemmelige tastatursnarveier (du vet hvilke)
 - Snø i desember 🎄
-
-Abonner på [RSS-feeden](/blog/rss.php) hvis du vil følge med.

@@ -35,7 +35,6 @@ $tabs = [
   <title><?= e(cfg('site_name')) ?><?= $title !== '' ? ' :: ' . e($title) : '' ?></title>
   <link rel="icon" href="<?= e(url('favicon.ico')) ?>">
   <link rel="stylesheet" href="<?= e(url('assets/css/aero.css')) ?>?v=1">
-  <link rel="alternate" type="application/rss+xml" title="<?= e(cfg('site_name')) ?> RSS" href="<?= e(url('blog/rss.php')) ?>">
   <script>document.documentElement.className = 'js';</script>
   <script src="<?= e(url('assets/js/aero.js')) ?>" defer></script>
 <?php if ($isJul): ?>
@@ -69,7 +68,6 @@ $tabs = [
         <a href="<?= e(url('/')) ?>">HJEM</a> |
         <a href="<?= e(url('blog/')) ?>">BLOGG</a> |
         <a href="<?= e(url('/')) ?>#prosjekter">PROSJEKTER</a> |
-        <a href="<?= e(url('blog/rss.php')) ?>">RSS</a> |
         <a href="mailto:<?= e(cfg('email')) ?>">KONTAKT</a>
       </div>
     </div>
@@ -95,7 +93,6 @@ $tabs = [
 <?php endif; ?>
         ★ Velkommen til <?= e(cfg('site_name')) ?> v2.0!
         ★ Nå med 100% mer blank glass<?= $isJul ? ' og julepynt' : '' ?>
-        ★ Abonner på RSS-feeden for å aldri gå glipp av et innlegg
         ★ Optimalisert for 1024×768
 <?php if ($isJul): ?>
         ★ God jul &amp; godt nyttår! 🎄
@@ -103,6 +100,3 @@ $tabs = [
       </div>
     </div>
   </div>
-
-  <div id="cols">
-    <div id="main">
