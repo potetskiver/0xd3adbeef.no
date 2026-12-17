@@ -49,7 +49,7 @@ foreach ($posts as $i => $post) {
 <?php endif; ?>
 
 <?php if (!$postItems): ?>
-  <p class="muted">Fant ingen innlegg her. 🫧</p>
+  <p class="muted">Fant ingen innlegg her.</p>
 <?php endif; ?>
 
 <?php foreach ($postItems as $post): ?>
