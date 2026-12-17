@@ -172,8 +172,8 @@ Resten.
   hele gruppen. Ikonene på `.min`/`.max`/`.x` er innebygde SVG-er. Selve matrix-flaten
   er svart. Eieren vil ha glasset lyst og gjennomsiktig, ikke mørkt.
 - Logoen er bare tekst (`.logo-text` over `.logo-sub`). Den gamle orben er fjernet.
-- **Cache-busting:** stilarkene lastes som `?v=N` med `$cssVersion` i header.php.
-  Øk den når CSS-en endres. JS-filene har ingen versjon.
+- **Cache-busting:** stilarkene og JS-filene lastes som `?v=N` med `$assetVersion` i
+  header.php. Øk den når CSS eller JS endres.
 
 ## JavaScript (assets/js/aero.js)
 
