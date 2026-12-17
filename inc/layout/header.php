@@ -26,7 +26,7 @@ $blogUrl     = url('blog/');
 $writeupsUrl = url('writeups/');
 $faviconUrl  = url('favicon.ico');
 // Øk $assetVersion når CSS eller JS endres, så nettleseren henter filene på nytt.
-$assetVersion = 17;
+$assetVersion = 18;
 $aeroJsUrl   = url('assets/js/aero.js') . '?v=' . $assetVersion;
 $julJsUrl    = url('assets/js/christmas.js') . '?v=' . $assetVersion;
 $bodyClass   = $isJul ? 'jul' : '';
