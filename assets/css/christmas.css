@@ -21,29 +21,37 @@
   --panel-edge: #e6cfa6;
 }
 
-/* Plass over rammen til snøhaugen (.jul #wrap::before stikker ca. 2.2rem opp) */
-body.jul { padding-top: 2.25rem; }
-
 .jul #wrap { background: rgba(255, 255, 255, .22); }
 
-/* Snø oppå headeren: ujevnt lag bortover pluss én snøhaug. Flat bunn som hviler på
-   overkanten av det røde feltet (#wrap har 6px padding), og endene tynnes ut der
-   hjørnene runder av. */
-.jul #wrap::before {
+/* Snø oppå headeren. ::before er et ujevnt lag bortover pluss én snøhaug, med flat
+   bunn som hviler på overkanten av det røde feltet (#wrap har 6px padding).
+   ::after er endene: på hver side renner snøen over hjørnet og henger litt ned,
+   fra ytterkanten og inn til den røde kanten på headeren (som har 10px radius). Begge stikker 7px ut på sidene og 20px ned under laget (plass
+   til endene), så laget og haugen står 20px opp fra bunnen. Laget kuttes 12px inn
+   fra hver side, under endene, så det ikke får firkantede kanter. */
+.jul #wrap::before,
+.jul #wrap::after {
   content: "";
   position: absolute;
   z-index: 3;
   top: -35px;
-  left: 8px;
-  right: 8px;
-  height: 42px;
+  left: -8px;
+  right: -8px;
+  height: 62px;
   pointer-events: none;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' viewBox='0 0 480 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.7' stop-color='%23f4f8fc'/%3E%3Cstop offset='1' stop-color='%23dce8f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 8 C18 5 34 4 52 7 S84 10 104 6 S140 2 162 5 S190 9 214 8 S246 3 270 4 S300 8 322 7 S352 3 376 5 S414 10 436 8 S466 6 480 8 L480 16 L0 16 Z'/%3E%3C/svg%3E") 0 100% / 480px 18px repeat-x,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='34' viewBox='0 0 160 34'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.7' stop-color='%23f4f8fc'/%3E%3Cstop offset='1' stop-color='%23dce8f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 34 C16 33 28 28 40 20 C52 12 62 6 76 5 C88 4 96 8 104 12 C110 9 118 9 126 14 C136 21 148 31 160 34 Z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' opacity='.9' d='M54 13 C62 9 70 8 78 8'/%3E%3C/svg%3E") left 40px bottom 0 / 160px 34px no-repeat;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
   filter: drop-shadow(0 1px 1px rgba(120, 160, 200, .5));
+}
+.jul #wrap::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' viewBox='0 0 480 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.7' stop-color='%23f4f8fc'/%3E%3Cstop offset='1' stop-color='%23dce8f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 8 C18 5 34 4 52 7 S84 10 104 6 S140 2 162 5 S190 9 214 8 S246 3 270 4 S300 8 322 7 S352 3 376 5 S414 10 436 8 S466 6 480 8 L480 16 L0 16 Z'/%3E%3C/svg%3E") 0 calc(100% - 20px) / 480px 18px repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='34' viewBox='0 0 160 34'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.7' stop-color='%23f4f8fc'/%3E%3Cstop offset='1' stop-color='%23dce8f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 34 C16 33 28 28 40 20 C52 12 62 6 76 5 C88 4 96 8 104 12 C110 9 118 9 126 14 C136 21 148 31 160 34 Z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' opacity='.9' d='M54 13 C62 9 70 8 78 8'/%3E%3C/svg%3E") left 47px bottom 20px / 160px 34px no-repeat;
+  -webkit-mask: linear-gradient(#000, #000) 12px 0 / calc(100% - 24px) 100% no-repeat;
+  mask: linear-gradient(#000, #000) 12px 0 / calc(100% - 24px) 100% no-repeat;
+}
+.jul #wrap::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='40' viewBox='0 0 32 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.6' stop-color='%23f4f8fc'/%3E%3Cstop offset='1' stop-color='%23dce8f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M32 20 C26 19 20 7 14 4 C9 2 5 4 3 8 C1 12 1 21 1 28 C1 34 3 38 7.5 38 C12 38 14.5 36 14.5 32 L14.5 29 A10 10 0 0 1 24.5 19 C27 19.5 30 20 32 20 Z'/%3E%3C/svg%3E") left bottom / 32px 40px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='40' viewBox='0 0 32 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.6' stop-color='%23f4f8fc'/%3E%3Cstop offset='1' stop-color='%23dce8f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 20 C6 19 12 7 18 4 C23 2 27 4 29 8 C31 12 31 21 31 28 C31 34 29 38 24.5 38 C20 38 17.5 36 17.5 32 L17.5 29 A10 10 0 0 0 7.5 19 C5 19.5 2 20 0 20 Z'/%3E%3C/svg%3E") right bottom / 32px 40px no-repeat;
 }
 
 .jul #header {

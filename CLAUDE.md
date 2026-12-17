@@ -172,7 +172,9 @@ Resten.
   `.lights`, snø, hero-tekst) overstyres med `.jul …`.
 - Snøen oppå headeren er `.jul #wrap::before`: et snølag (480px-flis som gjentas) og
   én snøhaug, begge innebygde SVG-er (data-URI). Den har flat bunn som hviler på
-  overkanten av det røde header-feltet, og endene tones ut med `mask-image`.
+  overkanten av det røde header-feltet. `.jul #wrap::after` er endene: snøen renner
+  over hjørnene og henger litt ned langs ytterkanten på begge sider. Laget kuttes
+  12px inn med `mask` så det ikke får firkantede kanter under endene.
   Eieren ville ikke ha runde snøballer. `body` har 40px padding øverst så haugen
   ikke kuttes. I juletemaet har `#header` ekstra `padding-bottom` så innholdet
   ligger over julelysene.
@@ -180,9 +182,9 @@ Resten.
 - `config.php` → `christmas`: `true` (alltid), `false` (av), `'auto'` (1. des–6. jan).
 - Bakgrunnen er bevisst en flat farge (`#1a3552`). Eieren ville ikke ha himmel,
   skyer eller bobler.
-- Tre kolonner: `#wrap` er 1000px, `#cols` er `190px 1fr 190px`. `body` er en
-  flex-kolonne og `#wrap` har `margin: auto`, så siden står midt på skjermen i høyden
-  når innholdet er kort.
+- Tre kolonner: `#wrap` er 1000px, `#cols` er `190px 1fr 190px`. `#wrap` har
+  `margin: 0 auto` og står øverst (40px ned via `body`-padding), også på høye skjermer.
+  Eieren ville ikke ha siden midt på skjermen i høyden.
 - Mobil: én breakpoint, `@media (max-width: 760px)`. Der stables kolonnene, fanene
   brytes over flere rader, beta-stjerna blir mindre, og toppmenyen (`#header .topnav`)
   skjules (de samme lenkene ligger i fanene og footeren). Eieren vil at siden skal
@@ -193,8 +195,8 @@ Resten.
   hele gruppen. Ikonene på `.min`/`.max`/`.x` er innebygde SVG-er. Selve matrix-flaten
   er svart. Eieren vil ha glasset lyst og gjennomsiktig, ikke mørkt.
 - Logoen er bare tekst (`.logo-text` over `.logo-sub`). Den gamle orben er fjernet.
-- **Cache-busting:** stilarkene lastes som `?v=N` med `$cssVersion` i header.php.
-  Øk den når CSS-en endres. JS-filene har ingen versjon.
+- **Cache-busting:** stilarkene og JS-filene lastes som `?v=N` med `$assetVersion` i
+  header.php. Øk den når CSS eller JS endres.
 
 ## JavaScript (assets/js/aero.js)
 

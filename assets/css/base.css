@@ -47,12 +47,12 @@
 
 html { min-height: 100%; }
 
-/* Avstand fra toppen: 1rem (juletemaet gir mer, se christmas.css, så snøen får plass) */
+/* #wrap står øverst, 40px ned (plass til snøhaugen i juletemaet), og midtstilt bortover */
 body {
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 1rem 0 2.5rem;
+  padding: 40px 0 40px;
   min-height: 100vh;
   color: var(--text);
   font: 13px/1.55 var(--ui-font);
@@ -228,7 +228,7 @@ img { max-width: 100%; }
 /* ---------- Mobil ---------- */
 
 @media (max-width: 760px) {
-  body { padding: 1rem 0; }
+  body { padding: 40px 0 16px; }
   #cols { grid-template-columns: 1fr; }
   #main, #sidebar, #sidebar-right { grid-column: 1; grid-row: auto; }
   .footer-flex { flex-direction: column; text-align: center; }

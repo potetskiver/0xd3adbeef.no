@@ -25,8 +25,10 @@ $homeUrl     = url('/');
 $blogUrl     = url('blog/');
 $writeupsUrl = url('writeups/');
 $faviconUrl  = url('favicon.ico');
-$aeroJsUrl   = url('assets/js/aero.js');
-$julJsUrl    = url('assets/js/christmas.js');
+// Øk $assetVersion når CSS eller JS endres, så nettleseren henter filene på nytt.
+$assetVersion = 18;
+$aeroJsUrl   = url('assets/js/aero.js') . '?v=' . $assetVersion;
+$julJsUrl    = url('assets/js/christmas.js') . '?v=' . $assetVersion;
 $bodyClass   = $isJul ? 'jul' : '';
 $lightCount  = 40; // julelys langs bunnen av headeren
 $tickerLabel = $isJul ? 'GOD JUL!' : 'NYTT!';
@@ -37,15 +39,14 @@ if ($latest) {
     $latestDate = no_date($latest->date);
 }
 
-// Stilark, i denne rekkefølgen. Øk $cssVersion når CSS-en endres.
-$cssVersion = 15;
+// Stilark, i denne rekkefølgen.
 $css = ['base', 'header', 'home', 'blog', 'sidebar', '404'];
 if ($isJul) {
     $css[] = 'christmas';
 }
 $cssUrls = [];
 foreach ($css as $f) {
-    $cssUrls[] = url('assets/css/' . $f . '.css') . '?v=' . $cssVersion;
+    $cssUrls[] = url('assets/css/' . $f . '.css') . '?v=' . $assetVersion;
 }
 
 // Fanene: nøkkel => [tekst, lenke, tegn, ikon]. Nøkkelen matches mot $active.
