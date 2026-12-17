@@ -38,7 +38,7 @@ if ($latest) {
 }
 
 // Stilark, i denne rekkefølgen. Øk $cssVersion når CSS-en endres.
-$cssVersion = 14;
+$cssVersion = 15;
 $css = ['base', 'header', 'home', 'blog', 'sidebar', '404'];
 if ($isJul) {
     $css[] = 'christmas';

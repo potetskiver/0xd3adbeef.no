@@ -47,7 +47,7 @@
 
 html { min-height: 100%; }
 
-/* Flex-kolonne, så #wrap (margin: auto) havner midt på skjermen når siden er kort */
+/* #wrap står øverst, 40px ned (plass til snøhaugen i juletemaet), og midtstilt bortover */
 body {
   display: flex;
   flex-direction: column;
@@ -76,7 +76,7 @@ img { max-width: 100%; }
   z-index: 1;
   width: 1000px;
   max-width: calc(100% - 16px);
-  margin: auto;
+  margin: 0 auto;
   padding: 6px;
   border-radius: 14px;
   background: rgba(255, 255, 255, .35);

@@ -159,9 +159,9 @@ Resten.
 - `config.php` → `christmas`: `true` (alltid), `false` (av), `'auto'` (1. des–6. jan).
 - Bakgrunnen er bevisst en flat farge (`#1a3552`). Eieren ville ikke ha himmel,
   skyer eller bobler.
-- Tre kolonner: `#wrap` er 1000px, `#cols` er `190px 1fr 190px`. `body` er en
-  flex-kolonne og `#wrap` har `margin: auto`, så siden står midt på skjermen i høyden
-  når innholdet er kort.
+- Tre kolonner: `#wrap` er 1000px, `#cols` er `190px 1fr 190px`. `#wrap` har
+  `margin: 0 auto` og står øverst (40px ned via `body`-padding), også på høye skjermer.
+  Eieren ville ikke ha siden midt på skjermen i høyden.
 - Mobil: én breakpoint, `@media (max-width: 760px)`. Der stables kolonnene, fanene
   brytes over flere rader, beta-stjerna blir mindre, og toppmenyen (`#header .topnav`)
   skjules (de samme lenkene ligger i fanene og footeren). Eieren vil at siden skal
