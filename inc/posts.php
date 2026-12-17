@@ -2,8 +2,9 @@
 defined('AERO') || exit;
 
 /**
- * Innlegg er markdown-filer med navn ÅÅÅÅ-MM-DD-slug.md og
- * en enkel header:
+ * Hvert innlegg er en mappe ÅÅÅÅ-MM-DD-slug/ med én markdown-fil (vilkårlig
+ * navn, *.md) og eventuelle bilder. Bilder lenkes relativt i markdown:
+ * ![tekst](bilde.png). Markdown-fila har en enkel header:
  *
  *   ---
  *   title: God jul!
@@ -15,8 +16,8 @@ defined('AERO') || exit;
  *   Selve teksten i markdown...
  *
  * Det finnes to seksjoner med samme format, men helt adskilt:
- *   blog      posts/blog-posts/*.md vises på /blog/
- *   writeups  posts/writeups/*.md   vises på /writeups/
+ *   blog      posts/blog-posts/<mappe>/ vises på /blog/
+ *   writeups  posts/writeups/<mappe>/   vises på /writeups/
  */
 
 /**
@@ -40,11 +41,35 @@ final class Post
         public readonly string $mood,
         public readonly string $body,
         public readonly string $section = 'blog',
+        public readonly string $dir = '',
     ) {}
 
     public function html(): string
     {
-        return md_to_html($this->fullSource());
+        return md_to_html($this->fullSource(), $this->imageBase());
+    }
+
+    /** URL-prefiks for bilder i innleggsmappa. Filnavnet legges til bak. */
+    public function imageBase(): string
+    {
+        return url($this->section . '/img.php?p=' . rawurlencode($this->slug) . '&f=');
+    }
+
+    /**
+     * Full sti til et bilde i innleggsmappa, eller null om det ikke finnes,
+     * ikke er et bilde eller ligger utenfor mappa.
+     */
+    public function imageFile(string $rel): ?string
+    {
+        if (!preg_match(POST_IMAGE_RE, $rel)) {
+            return null;
+        }
+        $dir  = realpath($this->dir);
+        $file = realpath($this->dir . '/' . $rel);
+        if ($dir === false || $file === false || !is_file($file) || !str_starts_with($file, $dir . DIRECTORY_SEPARATOR)) {
+            return null;
+        }
+        return $file;
     }
 
     /** Tekst før <!-- more -->, eller første avsnitt. */
@@ -59,7 +84,7 @@ final class Post
 
     public function excerptHtml(): string
     {
-        return md_to_html($this->excerptSource());
+        return md_to_html($this->excerptSource(), $this->imageBase());
     }
 
     public function hasMore(): bool
@@ -94,8 +119,8 @@ function all_posts(string $section = 'blog'): array
 
     $dir = sections()[$section]['dir'];
     $posts = [];
-    foreach (glob(ROOT . '/' . $dir . '/*.md') ?: [] as $file) {
-        $post = load_post($file, $section);
+    foreach (post_folders(ROOT . '/' . $dir) as $folder) {
+        $post = load_post($folder, $section);
         if ($post !== null) {
             $posts[] = $post;
         }
@@ -107,9 +132,35 @@ function all_posts(string $section = 'blog'): array
     return $cache[$section] = array_values(array_filter($posts, fn(Post $p) => $p->date <= $now));
 }
 
-function load_post(string $file, string $section = 'blog'): ?Post
+/**
+ * Alle innleggsmapper (ÅÅÅÅ-MM-DD-slug) under $dir. Andre mapper, f.eks.
+ * writeups/cybertalent/, letes gjennom. Innleggsmapper letes ikke videre i,
+ * der ligger bildene.
+ * @return string[]
+ */
+function post_folders(string $dir, int $depth = 0): array
 {
-    if (!preg_match('/^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)\.md$/u', basename($file), $m)) {
+    $found = [];
+    foreach (glob($dir . '/*', GLOB_ONLYDIR) ?: [] as $sub) {
+        if (preg_match('/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/u', basename($sub))) {
+            $found[] = $sub;
+        } elseif ($depth < 5) {
+            array_push($found, ...post_folders($sub, $depth + 1));
+        }
+    }
+    return $found;
+}
+
+/** Leser innleggsmappa ÅÅÅÅ-MM-DD-slug/ og den første *.md-fila i den. */
+function load_post(string $folder, string $section = 'blog'): ?Post
+{
+    if (!preg_match('/^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)$/u', basename($folder), $m)) {
+        return null;
+    }
+    $mdFiles = glob($folder . '/*.md') ?: [];
+    sort($mdFiles);
+    $file = $mdFiles[0] ?? null;
+    if ($file === null) {
         return null;
     }
     $raw = (string) file_get_contents($file);
@@ -149,7 +200,23 @@ function load_post(string $file, string $section = 'blog'): ?Post
         mood: $meta['mood'] ?? '',
         body: trim($body),
         section: $section,
+        dir: $folder,
     );
+}
+
+/** Bildefiler som kan ligge i en innleggsmappe (relativ sti, ev. med undermapper). */
+const POST_IMAGE_RE = '#^(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\.(?:png|jpe?g|gif|webp|avif)$#iu';
+
+/** Content-Type for bildene over. */
+function image_mime(string $file): string
+{
+    return match (strtolower(pathinfo($file, PATHINFO_EXTENSION))) {
+        'png'         => 'image/png',
+        'jpg', 'jpeg' => 'image/jpeg',
+        'gif'         => 'image/gif',
+        'webp'        => 'image/webp',
+        'avif'        => 'image/avif',
+    };
 }
 
 function find_post(string $slug, string $section = 'blog'): ?Post

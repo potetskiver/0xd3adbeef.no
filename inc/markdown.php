@@ -7,17 +7,20 @@ defined('AERO') || exit;
  *   # overskrifter, avsnitt, **fet**, *kursiv*, ~~gjennomstreket~~, `kode`,
  *   ```kodeblokker```, [lenker](url), ![bilder](url), - lister, 1. lister,
  *   > sitater og --- skillelinjer.
+ *
+ * $imageBase: er den satt, blir relative bildestier (bilde.png, ./bilder/x.jpg)
+ * til $imageBase . filnavn. Brukes for bilder i innleggsmappa.
  */
-function md_to_html(string $src): string
+function md_to_html(string $src, string $imageBase = ''): string
 {
     $lines = preg_split('/\R/u', str_replace("\t", '    ', $src));
     $out = [];
     $para = [];
     $n = count($lines);
 
-    $flush = function () use (&$para, &$out): void {
+    $flush = function () use (&$para, &$out, $imageBase): void {
         if ($para) {
-            $out[] = '<p>' . md_inline(implode("\n", $para)) . '</p>';
+            $out[] = '<p>' . md_inline(implode("\n", $para), $imageBase) . '</p>';
             $para = [];
         }
     };
@@ -45,7 +48,7 @@ function md_to_html(string $src): string
         if (preg_match('/^(#{1,6})\s+(.*?)\s*#*\s*$/u', $line, $m)) {
             $flush();
             $lvl = min(6, strlen($m[1]) + 1); // h1 er reservert for sidetittelen
-            $out[] = "<h$lvl>" . md_inline($m[2]) . "</h$lvl>";
+            $out[] = "<h$lvl>" . md_inline($m[2], $imageBase) . "</h$lvl>";
             continue;
         }
 
@@ -62,7 +65,7 @@ function md_to_html(string $src): string
                 $quote[] = $m[1];
             }
             $i--;
-            $out[] = '<blockquote>' . md_to_html(implode("\n", $quote)) . '</blockquote>';
+            $out[] = '<blockquote>' . md_to_html(implode("\n", $quote), $imageBase) . '</blockquote>';
             continue;
         }
 
@@ -82,7 +85,7 @@ function md_to_html(string $src): string
             }
             $i--;
             $tag = $ordered ? 'ol' : 'ul';
-            $out[] = "<$tag>" . implode('', array_map(fn($it) => '<li>' . md_inline($it) . '</li>', $items)) . "</$tag>";
+            $out[] = "<$tag>" . implode('', array_map(fn($it) => '<li>' . md_inline($it, $imageBase) . '</li>', $items)) . "</$tag>";
             continue;
         }
 
@@ -102,7 +105,7 @@ function md_safe_url(string $url): string
     return '#';
 }
 
-function md_inline(string $text): string
+function md_inline(string $text, string $imageBase = ''): string
 {
     // Kodespenn tas ut først så ingenting annet rører innholdet.
     $stash = [];
@@ -114,8 +117,12 @@ function md_inline(string $text): string
     $text = e($text);
 
     // Bilder og lenker (URL-en er allerede escapet; decode for sjekk, escape igjen)
-    $text = preg_replace_callback('/!\[([^\]]*)\]\(([^)\s]+)\)/u', function ($m) use (&$stash) {
-        $src = e(md_safe_url(html_entity_decode($m[2], ENT_QUOTES, 'UTF-8')));
+    $text = preg_replace_callback('/!\[([^\]]*)\]\(([^)\s]+)\)/u', function ($m) use (&$stash, $imageBase) {
+        $raw = html_entity_decode($m[2], ENT_QUOTES, 'UTF-8');
+        $rel = preg_replace('#^\./#u', '', $raw);
+        $src = $imageBase !== '' && preg_match(POST_IMAGE_RE, $rel)
+            ? e($imageBase . rawurlencode($rel))
+            : e(md_safe_url($raw));
         $stash[] = '<img src="' . $src . '" alt="' . $m[1] . '" loading="lazy">';
         return "\x1A" . (count($stash) - 1) . "\x1A";
     }, $text);

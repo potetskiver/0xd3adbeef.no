@@ -102,3 +102,32 @@ function mb_strimwidth_safe(string $s, int $w): string
 {
     return function_exists('mb_strimwidth') ? mb_strimwidth($s, 0, $w, '…', 'UTF-8') : substr($s, 0, $w);
 }
+
+/** Bilde fra innleggsmappa, ?p=<slug>&f=<fil>. posts/ er stengt i nginx, så bildene går via PHP. */
+function post_image(string $section): never
+{
+    $slug = is_string($_GET['p'] ?? null) ? $_GET['p'] : '';
+    $rel  = is_string($_GET['f'] ?? null) ? $_GET['f'] : '';
+    $post = preg_match('/^[a-z0-9-]{1,120}$/', $slug) ? find_post($slug, $section) : null;
+    $file = $post?->imageFile($rel);
+    if ($file === null) {
+        http_response_code(404);
+        header('Content-Type: text/plain; charset=utf-8');
+        exit('Fant ikke bildet.');
+    }
+
+    $mtime = (int) filemtime($file);
+    $etag  = '"' . dechex($mtime) . '-' . dechex((int) filesize($file)) . '"';
+    header('Content-Type: ' . image_mime($file));
+    header('X-Content-Type-Options: nosniff');
+    header('Cache-Control: public, max-age=86400');
+    header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $mtime) . ' GMT');
+    header('ETag: ' . $etag);
+    if (($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag) {
+        http_response_code(304);
+        exit;
+    }
+    header('Content-Length: ' . filesize($file));
+    readfile($file);
+    exit;
+}

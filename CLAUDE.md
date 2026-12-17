@@ -37,13 +37,15 @@ index.php                 forside (render 'home')
 404.php                   404-side, til nginx error_page
 blog/index.php            bloggliste: post_list_page('blog')
 blog/post.php             enkeltinnlegg: post_page('blog')
+blog/img.php              bilde fra innleggsmappa: post_image('blog') (?p=<slug>&f=<fil>)
 writeups/index.php        writeups-liste: post_list_page('writeups')
 writeups/post.php         enkelt-writeup: post_page('writeups')
+writeups/img.php          bilde fra writeup-mappa: post_image('writeups')
 inc/bootstrap.php         lastes først overalt: config, hjelpefunksjoner, render(), not_found()
 inc/config.php            site_name, tagline, author, email, base_path, christmas, posts_per_page, timezone
 inc/markdown.php          egen liten markdown-renderer (md_to_html, md_inline)
 inc/posts.php             sections(), Post-klassen, all_posts($section), find_post(), all_tags(), archive_months()
-inc/post_pages.php        post_list_page() (søk ?q=, tag ?tag=, måned ?m=ÅÅÅÅ-MM, ?page=) og post_page() (?p=<slug>)
+inc/post_pages.php        post_list_page() (søk ?q=, tag ?tag=, måned ?m=ÅÅÅÅ-MM, ?page=), post_page() (?p=<slug>) og post_image()
 inc/counter.php           besøksteller (data/counter.txt)
 inc/layout/page.php       setter sammen siden: header -> #cols(sidebar | #main | sidebar-right) -> footer
 inc/layout/header.php     <head>, header, faner (#tabs), nyhetsticker. Setter $isJul
@@ -51,8 +53,8 @@ inc/layout/sidebar.php    venstre sidebar (Om meg, matrix.exe, støtt, psst, sje
 inc/layout/sidebar-right.php  høyre sidebar (Mine prosjekter, bloggarkiv, tagger)
 inc/layout/footer.php     footer + besøksteller, lukker #wrap/body/html
 inc/views/*.php           innholdet til hver side (home, blog, post, 404)
-posts/blog-posts/*.md     blogginnlegg
-posts/writeups/*.md       writeups, samme format som blogginnleggene
+posts/blog-posts/<dato-slug>/   blogginnlegg: én .md-fil + eventuelle bilder
+posts/writeups/<dato-slug>/     writeups, samme format som blogginnleggene
 assets/css/*.css          styling, delt per område (se Styling)
 assets/js/aero.js         skrivemaskin, tastesnarveier, Konami-kode, matrix.exe
 assets/js/christmas.js    snøfall, lastes bare når $isJul
@@ -92,14 +94,33 @@ To seksjoner med samme format og samme kode, men helt adskilt (egne lister,
 innleggssider, tagger og Forrige/Neste). De er definert i `sections()` i
 `inc/posts.php`, og nøkkelen er også URL-mappa:
 
-- `blog`: `posts/blog-posts/*.md`, vises på `/blog/` og under writeups på forsiden
-- `writeups`: `posts/writeups/*.md`, vises på `/writeups/` og øverst i midten av forsiden
+- `blog`: `posts/blog-posts/`, vises på `/blog/` og under writeups på forsiden
+- `writeups`: `posts/writeups/`, vises på `/writeups/` og øverst i midten av forsiden
 
 Views `blog` og `post` brukes av begge og får `$section` og `$sectionName`.
 Bloggarkivet og taggskyen i høyre sidebar gjelder bare bloggen.
 
-Filnavn: `posts/blog-posts/ÅÅÅÅ-MM-DD-slug.md` (eller `posts/writeups/…`), der slug matcher `[a-z0-9-]+`. Filer med
-andre navn ignoreres.
+Hvert innlegg er en mappe: `posts/blog-posts/ÅÅÅÅ-MM-DD-slug/` (eller `posts/writeups/…`),
+der slug matcher `[a-z0-9-]+`. Mapper med andre navn letes gjennom (opptil 5 nivåer), så
+innlegg kan grupperes, f.eks. `posts/writeups/cybertalent/2026-12-17-oppgave1/`. Gruppemappa
+vises ikke noe sted og påvirker ikke URL-en, så slugen må være unik i hele seksjonen
+(ved like slugs vinner den nyeste). I mappa ligger én
+markdown-fil (navnet spiller ingen rolle; er det flere, brukes den første alfabetisk)
+og eventuelle bilder, gjerne i undermapper:
+
+```
+posts/blog-posts/2026-12-24-god-jul/
+  innlegg.md
+  tre.jpg
+  bilder/sno.png        (bildenavn: bare A-Z a-z 0-9 . _ -)
+```
+
+**Bilder:** skriv relativ sti i markdown: `![Juletreet](tre.jpg)` eller `![x](./bilder/sno.png)`.
+Siden nginx stenger `posts/`, blir de servert via `blog/img.php` / `writeups/img.php`
+(`post_image()`), som bare gir ut png/jpg/gif/webp/avif inne i mappa til et publisert
+innlegg (ikke drafts eller framtidige). Mønsteret er `POST_IMAGE_RE` i `inc/posts.php`.
+Relative stier gjøres om i `md_to_html($src, $imageBase)`. Absolutte URL-er og `/images/…`
+virker som før. Ikke SVG (kan inneholde script).
 
 ```markdown
 ---

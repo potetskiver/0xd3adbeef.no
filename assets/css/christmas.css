@@ -21,6 +21,9 @@
   --panel-edge: #e6cfa6;
 }
 
+/* Plass over rammen til snøhaugen (.jul #wrap::before stikker ca. 2.2rem opp) */
+body.jul { padding-top: 2.25rem; }
+
 .jul #wrap { background: rgba(255, 255, 255, .22); }
 
 /* Snø oppå headeren: ujevnt lag bortover pluss én snøhaug. Flat bunn som hviler på
