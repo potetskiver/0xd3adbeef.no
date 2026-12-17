@@ -151,7 +151,9 @@ Resten.
   `.lights`, snø, hero-tekst) overstyres med `.jul …`.
 - Snøen oppå headeren er `.jul #wrap::before`: et snølag (480px-flis som gjentas) og
   én snøhaug, begge innebygde SVG-er (data-URI). Den har flat bunn som hviler på
-  overkanten av det røde header-feltet, og endene tones ut med `mask-image`.
+  overkanten av det røde header-feltet. `.jul #wrap::after` er endene: snøen renner
+  over hjørnene og henger litt ned langs ytterkanten på begge sider. Laget kuttes
+  12px inn med `mask` så det ikke får firkantede kanter under endene.
   Eieren ville ikke ha runde snøballer. `body` har 40px padding øverst så haugen
   ikke kuttes. I juletemaet har `#header` ekstra `padding-bottom` så innholdet
   ligger over julelysene.
