@@ -8,7 +8,8 @@ $title  = $title ?? '';
 $active = $active ?? '';
 $q      = $_GET['q'] ?? '';
 $q      = is_string($q) ? $q : '';
-$latest = all_posts()[0] ?? null;
+$latest = all_posts('blog')[0] ?? null;
+$latest_writeup = all_posts('writeups')[0] ?? null;
 
 $jul    = cfg('christmas');
 $isJul  = $jul === 'auto'
@@ -39,6 +40,10 @@ if ($latest) {
     $latestDate = no_date($latest->date);
 }
 
+if ($latest_writeup) {
+    $latestWriteup_Url  = $latest_writeup->url();
+    $latestWriteup_Date = no_date($latest_writeup->date);
+}
 // Stilark, i denne rekkefølgen.
 $css = ['base', 'header', 'home', 'blog', 'sidebar', '404'];
 if ($isJul) {
@@ -157,6 +162,9 @@ foreach ($tabs as $key => [$label, $href, $glyph, $icon]) {
       <div class="ticker-text">
 <?php if ($latest): ?>
         ★ Siste blogginnlegg: <a href="<?= e($latestUrl) ?>"><?= e($latest->title) ?></a> (<?= e($latestDate) ?>)
+<?php endif; ?>
+<?php if ($latest_writeup): ?>
+        ★ Siste blogginnlegg: <a href="<?= e($latestWriteup_Url) ?>"><?= e($latest_writeup->title) ?></a> (<?= e($latestWriteup_Date) ?>)
 <?php endif; ?>
         ★ Velkommen til <?= e($siteName) ?> v2.0!
         ★ <?= e($glassText) ?>
