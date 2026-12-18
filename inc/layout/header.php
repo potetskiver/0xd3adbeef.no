@@ -164,7 +164,7 @@ foreach ($tabs as $key => [$label, $href, $glyph, $icon]) {
         ★ Siste blogginnlegg: <a href="<?= e($latestUrl) ?>"><?= e($latest->title) ?></a> (<?= e($latestDate) ?>)
 <?php endif; ?>
 <?php if ($latest_writeup): ?>
-        ★ Siste blogginnlegg: <a href="<?= e($latestWriteup_Url) ?>"><?= e($latest_writeup->title) ?></a> (<?= e($latestWriteup_Date) ?>)
+        ★ Siste writeup: <a href="<?= e($latestWriteup_Url) ?>"><?= e($latest_writeup->title) ?></a> (<?= e($latestWriteup_Date) ?>)
 <?php endif; ?>
         ★ Velkommen til <?= e($siteName) ?> v2.0!
         ★ <?= e($glassText) ?>
